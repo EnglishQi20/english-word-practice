@@ -1484,12 +1484,19 @@ function boot() {
     loadState();
     reconcileSessions();
     setInterval(() => { try { reconcileSessions(); } catch (_) { /* 忽略 */ } }, 60000).unref();
-    app.listen(PORT, HOST, () => {
-      store.logLine('INFO', `服务已启动 http://${HOST}:${PORT}`);
-      console.log(`背单词网页已启动：http://${HOST}:${PORT}`);
-      console.log(`本次备份：${backupDir}`);
-      console.log(`迁移结果：${report.map((r) => r.file + '=' + r.action).join(', ')}`);
+    const listenPorts = [PORT];
+    const envPort = parseInt(process.env.PORT, 10);
+    if (envPort && envPort !== PORT) listenPorts.push(envPort);
+    listenPorts.forEach((p) => {
+      app.listen(p, HOST, () => {
+        store.logLine('INFO', `服务已启动 http://${HOST}:${p}`);
+        console.log(`背单词网页已启动：http://${HOST}:${p}`);
+      }).on('error', (e) => {
+        console.error(`端口 ${p} 监听失败：${e.message}`);
+      });
     });
+    console.log(`本次备份：${backupDir}`);
+    console.log(`迁移结果：${report.map((r) => r.file + '=' + r.action).join(', ')}`);
   } catch (err) {
     store.logLine('ERROR', '启动失败：' + err.message);
     const rb = store.rollbackLatestBackup();
