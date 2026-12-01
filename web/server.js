@@ -16,8 +16,8 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
 
-const PORT = process.env.PORT || 8787;
-const HOST = process.env.HOST || '0.0.0.0';
+const PORT = 3000;
+const HOST = '0.0.0.0';
 const N = store.NAMES;
 const state = {
   words: [], byId: new Map(),
