@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 错词本</title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.wrb-wrap { max-width: 860px; }
+.wrb-item { background: rgba(255,255,255,.8); border-radius: 16px; padding: 14px 18px; margin-bottom: 12px; }
+.wrb-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.wrb-word { font-size: 22px; font-weight: 800; color: var(--ink); }
+.wrb-phon { font-size: 14px; color: var(--ink-soft); }
+.wrb-meaning { font-size: 16px; color: var(--primary-deep); font-weight: 700; margin-top: 4px; }
+.wrb-ex { margin-top: 8px; font-size: 15px; display: flex; align-items: flex-start; gap: 8px; }
+.wrb-ex .txt { flex: 1; }
+.wrb-ex .cn { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.wrb-meta { margin-top: 10px; font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 12px; }
+.wrb-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #E4F0FA; color: #2C5F8A; }
+.wrb-tag.warn { background: #FDECEC; color: #B4443C; }
+.wrb-tag.ok { background: #E8F6EC; color: #2E7D4F; }
+</style>
+</head>
+<body>
+<div class="wrap wrb-wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>我的错词本</h1><small>错误次数 &gt; 1 的单词 · 可独立背诵</small></div>
+    </div>
+    <a class="btn sm ghost" href="/index">返回欢迎页</a>
+  </div>
+
+  <div class="card tint-yellow">
+    <div class="row between">
+      <div>
+        <h2>错词本概况</h2>
+        <small id="summaryText">加载中…</small>
+      </div>
+      <button class="btn primary lg" id="startBtn" type="button">开始背诵</button>
+    </div>
+    <div class="grid four" style="margin-top:16px">
+      <div class="stat"><div class="num" id="numTotal">0</div><div class="label">收录错词</div></div>
+      <div class="stat"><div class="num" id="numThreshold">2</div><div class="label">收录阈值</div></div>
+      <div class="stat"><div class="num" id="numBatch">10</div><div class="label">每轮词量</div></div>
+      <div class="stat"><div class="num" id="numMem">0</div><div class="label">已记忆</div></div>
+    </div>
+    <p class="hint" style="margin-top:14px">独立背诵只在此错词本范围内进行，不影响今日任务量、完成印章与今日正确率统计。背过的词会打标「已记忆」，但不会从错词本移除。</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="all">全部错词</button>
+    <button class="tab" data-tab="mem">已记忆</button>
+  </div>
+
+  <div id="tab-all" class="panel active"><div id="allList"></div></div>
+  <div id="tab-mem" class="panel"><div id="memList"></div></div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('flag', '#4A3200');
+  WB.startSession();
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) { return WB.esc(s); }
+  var DATA = { rows: [], total: 0, threshold: 2, batchSize: 10, memorized: 0 };
+
+  function exHTML(en, cn, label) {
+    if (!en) return '';
+    return '<div class="wrb-ex"><span class="txt">' + esc(en) +
+      WB.speakButtonHTML(en, 'sentence', label) +
+      (cn ? '<div class="cn">' + esc(cn) + '</div>' : '') + '</span></div>';
+  }
+  function itemHTML(w, memorized) {
+    var types = (w.qTypes || []).map(function (t) { return WB.qTypeName(t); }).join('、') || '—';
+    var head = '<div class="wrb-head"><span class="wrb-word">' + esc(w.word) + '</span>' +
+      WB.speakButtonHTML(w.word, 'word', '读单词') +
+      (w.phon ? '<span class="wrb-phon">' + esc(w.phon) + '</span>' : '') +
+      '<span class="wrb-tag warn">错 ' + esc(w.count) + ' 次</span>' +
+      (w.unit ? '<span class="wrb-tag">' + esc(w.unit) + '</span>' : '') +
+      (memorized ? '<span class="wrb-tag ok">已记忆</span>' : '') + '</div>';
+    var meta = '<div class="wrb-meta"><span>最近错误：' + esc(WB.fmtTime(w.lastWrongAt)) + '</span>' +
+      '<span>曾错题型：' + esc(types) + '</span></div>';
+    var action = '<div class="row" style="margin-top:10px">' +
+      '<button class="btn sm ' + (memorized ? 'ghost' : 'mint') + ' wrb-mem" data-id="' + esc(w.wordId) + '" data-act="' + (memorized ? 'unmemorize' : 'memorize') + '" type="button">' +
+      (memorized ? '取消已记忆' : '标记为已记忆') + '</button></div>';
+    return '<div class="wrb-item">' + head +
+      (w.meaning ? '<div class="wrb-meaning">' + esc(w.meaning) + '</div>' : '') +
+      exHTML(w.e1, w.c1, '读例句 1') + exHTML(w.e2, w.c2, '读例句 2') +
+      meta + action + '</div>';
+  }
+
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('active'); });
+      Array.prototype.forEach.call(panels, function (p) { p.classList.remove('active'); });
+      t.classList.add('active');
+      byId('tab-' + t.dataset.tab).classList.add('active');
+    });
+  });
+
+  function bindMemButtons(container) {
+    Array.prototype.forEach.call(container.querySelectorAll('.wrb-mem'), function (b) {
+      b.addEventListener('click', function () {
+        var wordId = b.getAttribute('data-id');
+        var act = b.getAttribute('data-act');
+        WB.api('/api/wrongbook/session', { method: 'POST', body: { action: act, wordId: wordId } }).then(function () {
+          WB.toast(act === 'memorize' ? '已标记为已记忆' : '已取消标记');
+          loadAll();
+        }).catch(function (e) { WB.toast('操作失败：' + e.message); });
+      });
+    });
+  }
+
+  function loadAll() {
+    WB.api('/api/wrongbook').then(function (d) {
+      DATA = d;
+      byId('numTotal').textContent = d.total;
+      byId('numThreshold').textContent = d.threshold;
+      byId('numBatch').textContent = d.batchSize;
+      byId('numMem').textContent = d.memorized;
+      byId('summaryText').textContent = '收录口径：错误次数 ≥ ' + d.threshold + '（严格 >1）· 独立背诵一次默认 ' + d.batchSize + ' 词';
+      var memRows = d.rows.filter(function (r) { return !!r.memorizedAt; });
+      var al = byId('allList');
+      al.innerHTML = d.rows.length ? d.rows.map(function (w) { return itemHTML(w, !!w.memorizedAt); }).join('')
+        : '<p class="muted center" style="margin-top:18px">错词本还是空的（单词需要累计答错 ' + d.threshold + ' 次才会收录）。</p>';
+      var ml = byId('memList');
+      ml.innerHTML = memRows.length ? memRows.map(function (w) { return itemHTML(w, true); }).join('')
+        : '<p class="muted center" style="margin-top:18px">还没有标记「已记忆」的错词。独立背诵一轮后会自动打标，也可以手动标记。</p>';
+      bindMemButtons(al); bindMemButtons(ml);
+    }).catch(function (e) { WB.toast('读取失败：' + e.message); });
+  }
+
+  byId('startBtn').addEventListener('click', function () {
+    var btn = byId('startBtn');
+    btn.disabled = true;
+    WB.api('/api/wrongbook/session', { method: 'POST', body: { action: 'start' } }).then(function (d) {
+      btn.disabled = false;
+      if (!d.total) { WB.toast('错词本暂无可背单词'); return; }
+      WB.toast('本轮 ' + d.total + ' 词，开始独立背诵');
+      location.href = '/learn?scope=wrongbook';
+    }).catch(function (e) { btn.disabled = false; WB.toast('启动失败：' + e.message); });
+  });
+
+  loadAll();
+})();
+</script>
+</body>
+</html>

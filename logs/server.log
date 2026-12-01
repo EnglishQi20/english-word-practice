@@ -1,0 +1,3 @@
+[2026-12-01T07:56:06.488Z] [INFO] 备份完成 2026-12-01-155606（11 个文件，原因：startup）
+[2026-12-01T07:56:06.508Z] [INFO] 迁移结果 [{"file":"config.json","action":"unchanged"},{"file":"progress.json","action":"unchanged"},{"file":"wrongbook.json","action":"unchanged"},{"file":"exam_active.json","action":"unchanged"},{"file":"custom_words.json","action":"unchanged"},{"file":"dict_ecdict.json","action":"unchanged"},{"file":"speech_verify.json","action":"unchanged"}]
+[2026-12-01T07:56:06.627Z] [INFO] 服务已启动 http://0.0.0.0:8787

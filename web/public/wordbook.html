@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 单词本</title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.wb-wrap { max-width: 860px; }
+.wb-item { background: rgba(255,255,255,.78); border-radius: 16px; padding: 14px 18px; margin-bottom: 12px; }
+.wb-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.wb-word { font-size: 22px; font-weight: 800; color: var(--ink); }
+.wb-phon { font-size: 14px; color: var(--ink-soft); }
+.wb-meaning { font-size: 16px; color: var(--primary-deep); font-weight: 700; margin-top: 4px; }
+.wb-ex { margin-top: 8px; font-size: 15px; display: flex; align-items: flex-start; gap: 8px; }
+.wb-ex .txt { flex: 1; }
+.wb-ex .cn { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.wb-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #E4F0FA; color: #2C5F8A; }
+.wb-tag.warn { background: #FDECEC; color: #B4443C; }
+.wb-tag.ok { background: #E8F6EC; color: #2E7D4F; }
+.preview-box { background: rgba(255,255,255,.9); border: 1px dashed var(--line); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.pv-grid .full { grid-column: 1 / -1; }
+.pv-field { display: flex; flex-direction: column; gap: 4px; }
+.pv-field label { font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 620px) { .pv-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap wb-wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>我的单词本</h1><small>已掌握单词 · 自定义词汇</small></div>
+    </div>
+    <a class="btn sm ghost" href="/index">返回欢迎页</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="mastered">已掌握</button>
+    <button class="tab" data-tab="custom">自定义词汇</button>
+  </div>
+
+  <div id="tab-mastered" class="panel active">
+    <div class="card">
+      <div class="row between">
+        <h3>已掌握的单词（mastered = true）</h3>
+        <span class="pill" id="masteredCount">0 词</span>
+      </div>
+      <p class="hint" style="margin-top:6px">只显示连对两次及以上、已判定「掌握」的内置词；每个英文串都可点小喇叭朗读。</p>
+      <div id="masteredList" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="tab-custom" class="panel">
+    <div class="card">
+      <h3>添加自定义词汇</h3>
+      <p class="hint" style="margin-top:6px">输入英文单词或短语 → 点击「查找并自动添加」：查到时中文释义、例句、例句中文全部联网直接填好并自动入库，无需任何人工填写；查不到会提示「未找到对应词汇」并保持全部字段空白，等待你手动填入。</p>
+      <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap">
+        <input class="inp" id="newWord" type="text" placeholder="例如 wonderful 或 look forward to" style="max-width:280px" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn primary" id="lookupBtn" type="button">查找并自动添加</button>
+        <span class="muted" id="netHint"></span>
+      </div>
+      <div id="lookupMsg" style="margin-top:12px"></div>
+      <div id="previewBox" class="preview-box hidden"></div>
+    </div>
+    <div class="card">
+      <div class="row between">
+        <h3>自定义词本</h3>
+        <span class="pill" id="customCount">0 词</span>
+      </div>
+      <p class="hint" style="margin-top:6px">这些词不改动教材 277 词库；在欢迎页勾选「使用自定义单词本」后即可按同一套背诵链路学习。</p>
+      <div id="customList" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('book', '#4A3200');
+  WB.startSession();
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) { return WB.esc(s); }
+  var preview = null;
+
+  function exHTML(en, cn, label) {
+    if (!en) return '';
+    return '<div class="wb-ex"><span class="txt">' + esc(en) +
+      WB.speakButtonHTML(en, 'sentence', label) +
+      (cn ? '<div class="cn">' + esc(cn) + '</div>' : '') + '</span></div>';
+  }
+  function itemHTML(w, opts) {
+    var o = opts || {};
+    var head = '<div class="wb-head"><span class="wb-word">' + esc(w.word) + '</span>' +
+      WB.speakButtonHTML(w.word, 'word', '读单词', o.audioFile) +
+      (w.phon ? '<span class="wb-phon">' + esc(w.phon) + '</span>' : '') +
+      (w.unit ? '<span class="wb-tag">' + esc(w.unit) + '</span>' : '') +
+      (o.audioFile ? '<span class="wb-tag ok">本地英音</span>' : '') +
+      (o.extra || '');
+    return '<div class="wb-item">' + head + '</div>' +
+      (w.meaning ? '<div class="wb-meaning">' + esc(w.meaning) + '</div>' : '') +
+      exHTML(w.e1, w.c1, '读例句 1') + exHTML(w.e2, w.c2, '读例句 2') +
+      (o.footer || '') + '</div>';
+  }
+
+  // Tab 切换
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('active'); });
+      Array.prototype.forEach.call(panels, function (p) { p.classList.remove('active'); });
+      t.classList.add('active');
+      byId('tab-' + t.dataset.tab).classList.add('active');
+    });
+  });
+
+  function loadAll() {
+    WB.api('/api/wordbook').then(function (d) {
+      byId('masteredCount').textContent = d.counts.mastered + ' 词';
+      byId('customCount').textContent = d.counts.custom + ' 词';
+      byId('netHint').textContent = d.networkEnabled
+        ? '联网自动补全已开启（仅录入时联网）' : '联网已关闭：纯离线手填模式';
+      var ml = byId('masteredList');
+      ml.innerHTML = d.mastered.length ? d.mastered.map(function (w) { return itemHTML(w); }).join('')
+        : '<p class="muted center" style="margin-top:14px">还没有已掌握的单词，先去背词吧。</p>';
+      var cl = byId('customList');
+      cl.innerHTML = d.custom.length ? d.custom.map(function (w) {
+        return itemHTML(w, {
+          audioFile: w.audioFile,
+          extra: '<span class="wb-tag">' + esc(w.source || 'manual') + '</span>',
+          footer: '<div class="row" style="margin-top:10px"><button class="btn sm danger wb-del" data-id="' + esc(w.id) + '" type="button">删除</button>' +
+            '<span class="muted">添加于 ' + esc(WB.fmtTime(w.createdAt)) + '</span></div>'
+        });
+      }).join('') : '<p class="muted center" style="margin-top:14px">自定义词本还是空的，用上面的表单添加第一个词吧。</p>';
+      Array.prototype.forEach.call(cl.querySelectorAll('.wb-del'), function (b) {
+        b.addEventListener('click', function () { removeWord(b.getAttribute('data-id')); });
+      });
+    }).catch(function (e) { WB.toast('读取失败：' + e.message); });
+  }
+
+  function removeWord(id) {
+    if (!window.confirm('确定删除这个自定义单词吗？')) return;
+    WB.api('/api/wordbook/remove', { method: 'POST', body: { id: id } }).then(function () {
+      WB.toast('已删除'); loadAll();
+    }).catch(function (e) { WB.toast('删除失败：' + e.message); });
+  }
+
+  function doLookup() {
+    var word = byId('newWord').value.trim();
+    if (!word) { WB.toast('请先输入英文单词或短语'); return; }
+    var btn = byId('lookupBtn');
+    btn.disabled = true;
+    byId('lookupMsg').innerHTML = '<p class="muted">正在联网查找并自动补全（中文释义 / 例句 / 例句中文）…</p>';
+    byId('previewBox').classList.add('hidden');
+    WB.api('/api/wordbook/auto-add', { method: 'POST', body: { word: word } }).then(function (d) {
+      btn.disabled = false;
+      if (d.duplicate) {
+        preview = null;
+        byId('lookupMsg').innerHTML = '<p class="muted">该词已存在，无需重复添加：' + esc(d.reason) + '</p>';
+        return;
+      }
+      if (d.found) {
+        preview = null;
+        renderAutoResult(d.item, d.warnings || []);
+        WB.toast('已自动添加 ' + d.item.word);
+        byId('newWord').value = '';
+        byId('previewBox').classList.add('hidden');
+        loadAll();
+        return;
+      }
+      notFound(word, d.blank, d.reason || '');
+    }).catch(function (e) {
+      btn.disabled = false;
+      notFound(word, null, e.message || '查词服务不可用');
+    });
+  }
+
+  /** 未找到：弹出提示 + 所有字段留空，等待用户手动填入。 */
+  function notFound(word, blank, reason) {
+    try { window.alert('未找到对应词汇'); } catch (e) {}
+    byId('lookupMsg').innerHTML = '<p class="muted">未找到对应词汇，以下字段全部留空，请手动填入后添加。' +
+      (reason ? '<br><span class="hint">' + esc(reason) + '</span>' : '') + '</p>';
+    preview = blank || { word: word, phon: '', meaning: '', e1: '', c1: '', e2: '', c2: '', source: 'manual' };
+    preview.blankMode = true;
+    renderPreview(preview);
+  }
+
+  /** 查到：展示已自动填好的结果（可一键撤销），全程无需人工填写。 */
+  function renderAutoResult(item, warnings) {
+    var foot = '<div class="row" style="margin-top:10px">' +
+      '<button class="btn sm danger wb-undo" data-id="' + esc(item.id) + '" type="button">撤销（删除）</button>' +
+      '<span class="muted">已写入自定义词本</span></div>';
+    byId('lookupMsg').innerHTML =
+      '<p class="muted" style="margin-top:12px"><span class="wb-tag ok">已自动添加</span> ' +
+      '中文释义 / 例句 / 例句中文均已联网直接填好，无需任何人工填写。</p>' +
+      itemHTML(item, {
+        audioFile: item.audioFile,
+        extra: '<span class="wb-tag">' + esc(item.source || 'auto') + '</span>',
+        footer: foot
+      }) +
+      (warnings.length ? '<p class="hint" style="margin-top:8px">降级说明：' + esc(warnings.join('；')) + '</p>' : '');
+    var b = byId('lookupMsg').querySelector('.wb-undo');
+    if (b) b.addEventListener('click', function () {
+      removeWord(b.getAttribute('data-id'));
+      byId('lookupMsg').innerHTML = '<p class="muted">已撤销本次自动添加。</p>';
+    });
+  }
+
+  function field(id, label, value, opts) {
+    var o = opts || {};
+    return '<div class="pv-field' + (o.full ? ' full' : '') + '"><label>' + esc(label) + '</label>' +
+      '<input class="inp" id="' + id + '" type="text" value="' + esc(value) + '"' +
+      (o.readonly ? ' readonly' : '') + (o.placeholder ? ' placeholder="' + esc(o.placeholder) + '"' : '') + '></div>';
+  }
+  function renderPreview(p) {
+    var blank = !!p.blankMode;
+    var tags = blank
+      ? '<span class="wb-tag warn">未找到对应词汇</span> <span class="wb-tag">请手动填入</span>'
+      : '<span class="wb-tag ' + (p.dictHit ? 'ok' : 'warn') + '">' + (p.dictHit ? '本地词典命中' : '词典未收录·手填释义') + '</span>' +
+        ' <span class="wb-tag ' + (p.online ? 'ok' : 'warn') + '">' + (p.online ? '联网补全成功' : '离线') + '</span>' +
+        ' <span class="wb-tag ' + (p.audioFile ? 'ok' : '') + '">' + (p.audioFile ? '英音已缓存本地' : '发音走英式语音合成') + '</span>';
+    var html = '<h3>' + (blank ? '未找到对应词汇 · 请手动填入' : '查词预览（请确认 / 编辑后再入库）') + '</h3>' +
+      '<div class="row" style="margin-top:8px;flex-wrap:wrap">' + tags +
+      (blank ? '' : ' <span class="wb-tag">来源 ' + esc(p.source || 'manual') + '</span>') + '</div>' +
+      (blank
+        ? '<p class="hint" style="margin-top:8px">词典与翻译服务均未找到该词条，所有字段保持空白，请自行填入后点击「添加到自定义词本」。</p>'
+        : (p.defs && p.defs.length ? '<p class="hint" style="margin-top:8px">英英释义参考：' + esc(p.defs.slice(0, 2).join('；')) + '</p>' : '')) +
+      '<div class="pv-grid">' +
+        field('pvWord', '英文单词 / 短语', p.word, { readonly: true }) +
+        field('pvPhon', '音标', p.phon || '', { placeholder: '可留空' }) +
+        field('pvMeaning', '中文释义（必填）', p.meaning || '', { full: true, placeholder: '例如 adj. 精彩的' }) +
+        field('pvE1', '例句 1（英文）', p.e1 || '', { full: true, placeholder: '可留空' }) +
+        field('pvC1', '例句 1 中文', p.c1 || '', { placeholder: '可留空' }) +
+        field('pvE2', '例句 2（英文）', p.e2 || '', { placeholder: '可留空' }) +
+        field('pvC2', '例句 2 中文', p.c2 || '', { placeholder: '可留空' }) +
+      '</div>' +
+      (blank ? '' : (p.reason ? '<p class="hint" style="margin-top:10px">降级说明：' + esc(p.reason) + '</p>' : '')) +
+      (blank ? '' : (p.examples && p.examples.length > 2 ? '<p class="hint" style="margin-top:6px">更多候选例句：' + esc(p.examples.slice(2, 5).join(' / ')) + '</p>' : '')) +
+      '<div class="row" style="margin-top:14px"><button class="btn primary" id="confirmAddBtn" type="button">' +
+      (blank ? '添加到自定义词本' : '确认添加到自定义词本') + '</button>' +
+      '<button class="btn sm ghost" id="cancelAddBtn" type="button">取消</button></div>';
+    var box = byId('previewBox');
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+    byId('confirmAddBtn').addEventListener('click', confirmAdd);
+    byId('cancelAddBtn').addEventListener('click', function () {
+      box.classList.add('hidden'); preview = null; byId('lookupMsg').innerHTML = '';
+    });
+  }
+
+  function confirmAdd() {
+    if (!preview) return;
+    var meaning = byId('pvMeaning').value.trim();
+    if (!meaning) { WB.toast('中文释义为必填项'); return; }
+    var body = {
+      word: preview.word,
+      phon: byId('pvPhon').value.trim(),
+      meaning: meaning,
+      e1: byId('pvE1').value.trim(), c1: byId('pvC1').value.trim(),
+      e2: byId('pvE2').value.trim(), c2: byId('pvC2').value.trim(),
+      audioFile: preview.audioFile || '',
+      audioSource: preview.audioSource || '',
+      audioLicense: preview.audioLicense || '',
+      source: preview.source || 'manual'
+    };
+    WB.api('/api/wordbook/add', { method: 'POST', body: body }).then(function (d) {
+      WB.toast('已添加 ' + d.item.word);
+      byId('previewBox').classList.add('hidden');
+      byId('newWord').value = ''; byId('lookupMsg').innerHTML = '';
+      preview = null;
+      loadAll();
+    }).catch(function (e) { WB.toast('添加失败：' + e.message); });
+  }
+
+  byId('lookupBtn').addEventListener('click', doLookup);
+  byId('newWord').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); doLookup(); }
+  });
+  loadAll();
+})();
+</script>
+</body>
+</html>

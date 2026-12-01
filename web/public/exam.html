@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 考试页</title>
+<link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+<div class="wrap narrow">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>考试进行中</h1><small>交卷后统一判分，请专心作答</small></div>
+    </div>
+    <div style="text-align:right">
+      <div class="muted">剩余时间</div>
+      <div class="timer" id="timer">--:--</div>
+    </div>
+  </div>
+
+  <div id="examCard" class="card hidden">
+    <div class="row between">
+      <span class="pill" id="qLabel">第 1 题</span>
+      <span class="pill" id="answeredPill">已作答 0</span>
+    </div>
+    <div class="divider"></div>
+    <div class="q-stem" id="stem"></div>
+    <div class="options" id="options"></div>
+    <div class="q-dots" id="dots"></div>
+    <div class="exam-nav">
+      <button class="btn sm ghost" id="prevBtn">上一题</button>
+      <button class="btn sm ghost" id="nextBtn">下一题</button>
+      <button class="btn sm primary" id="submitBtn">交卷</button>
+    </div>
+  </div>
+
+  <div id="blocked" class="card center hidden">
+    <h2 id="blockedTitle">暂时无法进入考试</h2>
+    <p class="muted" id="blockedText"></p>
+    <a class="btn primary" href="/index" style="margin-top:12px">回到欢迎页</a>
+  </div>
+
+  <div id="loading" class="card center">正在准备试卷…</div>
+</div>
+
+<div id="confirm" class="modal-mask hidden">
+  <div class="modal">
+    <h2>确认交卷？</h2>
+    <p class="muted" id="confirmText">交卷后会统一判分，不能再修改答案。</p>
+    <div class="row between" style="margin-top:18px">
+      <button class="btn sm ghost" id="confirmCancel">再检查一下</button>
+      <button class="btn sm primary" id="confirmOk">确认交卷</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('pencil', '#4A3200');
+  WB.startSession();
+
+  var exam = null, questions = [], answers = {}, cur = 0;
+  var examId = '', endsAt = '', switchCount = 0, submitting = false, auto = false;
+  var keys = ['A', 'B', 'C', 'D'];
+  var el = {
+    card: document.getElementById('examCard'), loading: document.getElementById('loading'),
+    blocked: document.getElementById('blocked'), timer: document.getElementById('timer'),
+    qLabel: document.getElementById('qLabel'), answeredPill: document.getElementById('answeredPill'),
+    stem: document.getElementById('stem'), options: document.getElementById('options'),
+    dots: document.getElementById('dots'), confirm: document.getElementById('confirm')
+  };
+
+  function showBlocked(title, text) {
+    el.loading.classList.add('hidden');
+    el.card.classList.add('hidden');
+    el.blocked.classList.remove('hidden');
+    document.getElementById('blockedTitle').textContent = title;
+    document.getElementById('blockedText').textContent = text;
+  }
+
+  function initSwitches(id) {
+    examId = id;
+    var loadKey = 'wb_exam_loaded_' + id;
+    var countKey = 'wb_exam_switch_' + id;
+    switchCount = Number(sessionStorage.getItem(countKey) || 0);
+    if (sessionStorage.getItem(loadKey)) switchCount += 1; // 刷新一次
+    sessionStorage.setItem(loadKey, '1');
+    sessionStorage.setItem(countKey, String(switchCount));
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        switchCount += 1;
+        sessionStorage.setItem(countKey, String(switchCount));
+      }
+    });
+  }
+
+  function answeredCount() {
+    return questions.reduce(function (n, q, i) {
+      return n + (Number.isInteger(answers[i]) && answers[i] >= 0 ? 1 : 0);
+    }, 0);
+  }
+
+  function renderDots() {
+    el.dots.innerHTML = '';
+    questions.forEach(function (q, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-dot' + (i === cur ? ' current' : '') + (Number.isInteger(answers[i]) && answers[i] >= 0 ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.addEventListener('click', function () { cur = i; render(); });
+      el.dots.appendChild(b);
+    });
+    el.answeredPill.textContent = '已作答 ' + answeredCount() + ' / ' + questions.length;
+  }
+
+  function render() {
+    var q = questions[cur];
+    if (!q) return;
+    el.qLabel.textContent = '第 ' + (cur + 1) + ' / ' + questions.length + ' 题 · ' + WB.qTypeName(q.qType);
+    el.stem.textContent = q.stem;
+    el.options.innerHTML = '';
+    q.options.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'option' + (answers[cur] === i ? ' selected' : '');
+      b.innerHTML = '<span class="key">' + keys[i] + '</span><span>' + WB.esc(text) + '</span>';
+      b.addEventListener('click', function () { choose(i); });
+      el.options.appendChild(b);
+    });
+    renderDots();
+  }
+
+  function choose(i) {
+    answers[cur] = i;
+    Array.prototype.slice.call(el.options.children).forEach(function (b, j) {
+      b.classList.toggle('selected', j === i);
+    });
+    WB.api('/api/exam/answer', {
+      method: 'POST', body: { examId: examId, index: cur, chosenIndex: i }
+    }).then(function (r) {
+      if (r && r.active === false) { location.href = '/result?examId=' + encodeURIComponent(r.examId); return; }
+      renderDots();
+    }).catch(function (e) { WB.toast('答案保存失败：' + e.message); });
+  }
+
+  function tick() {
+    var left = Math.max(0, Math.round((Date.parse(endsAt) - Date.now()) / 1000));
+    el.timer.textContent = WB.fmtClock(left);
+    if (left <= 60) el.timer.classList.add('danger');
+    if (left <= 0 && !submitting) { auto = true; submit(); }
+  }
+
+  function submit() {
+    if (submitting) return;
+    submitting = true;
+    el.confirm.classList.add('hidden');
+    WB.api('/api/exam/submit', {
+      method: 'POST', body: { examId: examId, answers: answers, switchCount: switchCount }
+    }).then(function (r) {
+      sessionStorage.setItem('wb_last_exam', r.examId);
+      location.href = '/result?examId=' + encodeURIComponent(r.examId);
+    }).catch(function (e) {
+      if (/没有进行中的考试|考试编号不匹配/.test(e.message)) {
+        WB.api('/api/exam/result').then(function (r) {
+          location.href = '/result?examId=' + encodeURIComponent(r.record.examId);
+        }).catch(function () {
+          showBlocked('考试已结束', e.message);
+        });
+        return;
+      }
+      submitting = false;
+      if (!auto) WB.toast('交卷失败：' + e.message);
+    });
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+  document.getElementById('nextBtn').addEventListener('click', function () { if (cur < questions.length - 1) { cur++; render(); } });
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    var left = questions.length - answeredCount();
+    document.getElementById('confirmText').textContent = left > 0
+      ? '还有 ' + left + ' 题没有作答，交卷后会统一判分，不能再修改答案。'
+      : '全部题目已作答，交卷后会统一判分，不能再修改答案。';
+    el.confirm.classList.remove('hidden');
+  });
+  document.getElementById('confirmCancel').addEventListener('click', function () { el.confirm.classList.add('hidden'); });
+  document.getElementById('confirmOk').addEventListener('click', submit);
+
+  function begin(d) {
+    exam = d;
+    questions = d.questions || [];
+    answers = Object.assign({}, d.answers || {});
+    endsAt = d.endsAt;
+    if (!questions.length) { showBlocked('试卷为空', '没有生成题目，请回到欢迎页重试'); return; }
+    initSwitches(d.examId);
+    el.loading.classList.add('hidden');
+    el.card.classList.remove('hidden');
+    cur = 0;
+    render();
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // 先查未完成考试：刷新 / 断线续考复用同一份试卷，不重新组卷
+  WB.api('/api/exam/status').then(function (s) {
+    if (s.active) { begin(s); return; }
+    if (s.autoSubmitted) {
+      location.href = '/result?examId=' + encodeURIComponent(s.examId || '');
+      return;
+    }
+    return WB.api('/api/exam/start', { method: 'POST', body: {} }).then(begin);
+  }).catch(function (e) {
+    showBlocked('暂时无法进入考试', e.message);
+  });
+})();
+</script>
+</body>
+</html>

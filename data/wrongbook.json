@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "W0008": {
+      "count": 1,
+      "lastWrongAt": "2026-11-28T13:22:20.945Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0010": {
+      "count": 3,
+      "lastWrongAt": "2026-11-28T15:30:34.106Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0012": {
+      "count": 2,
+      "lastWrongAt": "2026-11-28T15:30:37.356Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0013": {
+      "count": 7,
+      "lastWrongAt": "2026-11-30T09:34:58.667Z",
+      "memorizedAt": "",
+      "qTypes": [
+        "sentence_fill",
+        "zh_to_en_write"
+      ]
+    },
+    "W0014": {
+      "count": 2,
+      "lastWrongAt": "2026-11-28T15:31:23.742Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0022": {
+      "count": 1,
+      "lastWrongAt": "2026-11-28T15:31:28.037Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0023": {
+      "count": 2,
+      "lastWrongAt": "2026-11-30T09:36:54.448Z",
+      "memorizedAt": "",
+      "qTypes": [
+        "zh_to_en_write"
+      ]
+    },
+    "W0024": {
+      "count": 2,
+      "lastWrongAt": "2026-11-30T09:36:59.832Z",
+      "memorizedAt": "",
+      "qTypes": [
+        "word_to_zh"
+      ]
+    },
+    "W0025": {
+      "count": 4,
+      "lastWrongAt": "2026-11-29T13:55:04.495Z",
+      "memorizedAt": "",
+      "qTypes": [
+        "zh_to_en_write"
+      ]
+    },
+    "W0017": {
+      "count": 1,
+      "lastWrongAt": "2026-11-28T15:50:09.716Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0026": {
+      "count": 2,
+      "lastWrongAt": "2026-11-28T16:11:42.896Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0027": {
+      "count": 2,
+      "lastWrongAt": "2026-11-28T16:11:44.744Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0028": {
+      "count": 2,
+      "lastWrongAt": "2026-11-28T16:11:51.644Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0029": {
+      "count": 1,
+      "lastWrongAt": "2026-11-28T16:11:25.609Z",
+      "memorizedAt": "",
+      "qTypes": []
+    },
+    "W0030": {
+      "count": 1,
+      "lastWrongAt": "2026-11-28T16:11:27.508Z",
+      "memorizedAt": "",
+      "qTypes": []
+    }
+  }
+}

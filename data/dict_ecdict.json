@@ -1,0 +1,2655 @@
+{
+  "schemaVersion": 1,
+  "source": "words.json(教材277词) + 内置常见扩展词 101 条",
+  "count": 378,
+  "builtAt": "2026-11-29T11:14:54.883Z",
+  "note": "随项目分发的离线词典子集；未收录的词由家长手填中文释义。可放置 data/ecdict.csv 后重跑本脚本扩展到全量。",
+  "entries": {
+    "unit": {
+      "phon": "'juːnɪt",
+      "meaning": "n. 单元",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "starter unit": {
+      "phon": "/ˈstɑːtə ˈjuːnɪt/",
+      "meaning": "过渡单元",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "section": {
+      "phon": "'sekʃn",
+      "meaning": "n. 部分；地区",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "greet": {
+      "phon": "ɡriːt",
+      "meaning": "v. 招呼；问候",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "spell": {
+      "phon": "spel",
+      "meaning": "v. 用字母拼；拼写",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "start": {
+      "phon": "stɑːt",
+      "meaning": "v. 开始；着手",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "conversation": {
+      "phon": "ˌkɒnvə'seɪʃn",
+      "meaning": "n. 谈话；交谈",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "oh": {
+      "phon": "əʊ",
+      "meaning": "int. 哦；啊",
+      "pos": "int.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "bell": {
+      "phon": "bel",
+      "meaning": "n. 铃(声)；钟(声)",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pla": {
+      "phon": "/ˌpiː el ˈeɪ/",
+      "meaning": "abbr. 中国人民解放军",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "vr": {
+      "phon": "/ˌviː ˈɑː(r)/",
+      "meaning": "abbr. 虚拟现实",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "cd": {
+      "phon": "/ˌsiː ˈdiː/",
+      "meaning": "abbr. 光盘",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "prc": {
+      "phon": "/ˌpiː ɑː ˈsiː/",
+      "meaning": "abbr. 中华人民共和国",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "un": {
+      "phon": "/ˌjuː ˈen/",
+      "meaning": "abbr. 联合国",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "bottle": {
+      "phon": "'bɒtl",
+      "meaning": "n. 瓶子",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "eraser": {
+      "phon": "ɪ'reɪzə(r)",
+      "meaning": "n. 橡皮",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "key": {
+      "phon": "kiː",
+      "meaning": "n. 钥匙；关键",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "thing": {
+      "phon": "θɪŋ",
+      "meaning": "n. 东西；事情",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "need": {
+      "phon": "niːd",
+      "meaning": "v. & n. 需要",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "you’re welcome": {
+      "phon": "/jɔː ˈwelkəm/",
+      "meaning": "别客气；不用谢",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "fun": {
+      "phon": "fʌn",
+      "meaning": "n. 乐趣；快乐 adj. 有趣的；使人快乐的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "yard": {
+      "phon": "jɑːd",
+      "meaning": "n. 院子；园圃",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "carrot": {
+      "phon": "'kærət",
+      "meaning": "n. 胡萝卜",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "goose": {
+      "phon": "ɡuːs",
+      "meaning": "n. (pl. geese) 鹅",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "count": {
+      "phon": "kaʊnt",
+      "meaning": "v. 数数",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "another": {
+      "phon": "ə'nʌðə(r)",
+      "meaning": "adj. & pron. 另一；又一(人或事物)",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "else": {
+      "phon": "els",
+      "meaning": "adv. 其他的；别的",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "look at": {
+      "phon": "/lʊk æt/",
+      "meaning": "看；瞧",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "make friends": {
+      "phon": "/meɪk frendz/",
+      "meaning": "交朋友",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "get to know": {
+      "phon": "/ɡet tə nəʊ/",
+      "meaning": "认识；了解",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "each": {
+      "phon": "iːtʃ",
+      "meaning": "adj. & pron. 每个；各自",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "other": {
+      "phon": "'ʌðə(r)",
+      "meaning": "pron. 另外的人(或物) adj. 另外的；其他的",
+      "pos": "pron.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "each other": {
+      "phon": "/ˌiːtʃ ˈʌðə(r)/",
+      "meaning": "互相；彼此",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "full": {
+      "phon": "fʊl",
+      "meaning": "adj. 完整的；满的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "full name": {
+      "phon": "/fʊl neɪm/",
+      "meaning": "全名",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "grade": {
+      "phon": "ɡreɪd",
+      "meaning": "n. 年级；等级",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "last name": {
+      "phon": "/lɑːst neɪm/",
+      "meaning": "姓氏",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "classmate": {
+      "phon": "'klɑːsmeɪt",
+      "meaning": "n. 同班同学",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "class teacher": {
+      "phon": "/klɑːs ˈtiːtʃə(r)/",
+      "meaning": "班主任",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "first name": {
+      "phon": "/fɜːst neɪm/",
+      "meaning": "名字",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "mistake": {
+      "phon": "mɪ'steɪk",
+      "meaning": "n. 错误；失误",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "country": {
+      "phon": "'kʌntri",
+      "meaning": "n. 国家",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "same": {
+      "phon": "seɪm",
+      "meaning": "adj. 相同的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "twin": {
+      "phon": "twɪn",
+      "meaning": "n. 双胞胎之一 adj. 双胞胎之一的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "both": {
+      "phon": "bəʊθ",
+      "meaning": "adj. & pron. 两个；两个都",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "band": {
+      "phon": "bænd",
+      "meaning": "n. 乐队",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pot": {
+      "phon": "pɒt",
+      "meaning": "n. 锅",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "a lot": {
+      "phon": "/ə ˈlɒt/",
+      "meaning": "很；非常",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "tofu": {
+      "phon": "'təʊfuː",
+      "meaning": "n. 豆腐",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "parrot": {
+      "phon": "'pærət",
+      "meaning": "n. 鹦鹉",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "guitar": {
+      "phon": "ɡɪ'tɑː(r)",
+      "meaning": "n. 吉他",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "tennis": {
+      "phon": "'tenɪs",
+      "meaning": "n. 网球",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "post": {
+      "phon": "pəʊst",
+      "meaning": "n. 帖子；邮政 v. 邮寄；发布",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "even": {
+      "phon": "'iːvn",
+      "meaning": "adv. 甚至；连；愈加",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hey": {
+      "phon": "heɪ",
+      "meaning": "int. 嘿；喂",
+      "pos": "int.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "play the guitar": {
+      "phon": "/pleɪ ðə ɡɪˈtɑː(r)/",
+      "meaning": "弹吉他",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "would": {
+      "phon": "wʊd",
+      "meaning": "modal v. 想；会(用于礼貌地邀请或提出建议)",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "would(’d) like to": {
+      "phon": "/wʊd laɪk tə/",
+      "meaning": "表示愿意；喜欢",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "information": {
+      "phon": "ˌɪnfə'meɪʃn",
+      "meaning": "n. 信息；消息",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hobby": {
+      "phon": "'hɒbi",
+      "meaning": "n. 业余爱好",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "uk": {
+      "phon": "ˌjuː'keɪ",
+      "meaning": "英国",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "us": {
+      "phon": "ˌjuː'es",
+      "meaning": "美国",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hot pot": {
+      "phon": "/ˈhɒt pɒt/",
+      "meaning": "火锅",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "sydney": {
+      "phon": "'sɪdni",
+      "meaning": "悉尼(澳大利亚城市)",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "australia": {
+      "phon": "ɒ'streɪlɪə",
+      "meaning": "澳大利亚",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "mapo tofu": {
+      "phon": "/ˌmɑːpəʊ ˈtəʊfuː/",
+      "meaning": "麻婆豆腐",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "beijing roast duck": {
+      "phon": "/ˌbeɪˈdʒɪŋ ˈrəʊst dʌk/",
+      "meaning": "北京烤鸭",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "singapore": {
+      "phon": "ˌsiŋgə'pɔ:",
+      "meaning": "新加坡",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "london": {
+      "phon": "'lʌndən",
+      "meaning": "伦敦(英国首都)",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "mean": {
+      "phon": "miːn",
+      "meaning": "v. 意思是；打算",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "husband": {
+      "phon": "'hʌzbənd",
+      "meaning": "n. 丈夫",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "bat": {
+      "phon": "bæt",
+      "meaning": "n. 球棒；球拍",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "ping-pong bat": {
+      "phon": "/ˈpɪŋpɒŋ bæt/",
+      "meaning": "乒乓球拍",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "play ping-pong": {
+      "phon": "/pleɪ ˈpɪŋpɒŋ/",
+      "meaning": "打乒乓球",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "every day": {
+      "phon": "/ˈevri deɪ/",
+      "meaning": "每天",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "together": {
+      "phon": "tə'ɡeðə(r)",
+      "meaning": "adv. 在一起；共同",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "fishing rod": {
+      "phon": "/ˈfɪʃɪŋ rɒd/",
+      "meaning": "钓竿",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "spend": {
+      "phon": "spend",
+      "meaning": "v. 花(时间、钱等)",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "a lot of": {
+      "phon": "/ə ˈlɒt əv; lɒts əv/",
+      "meaning": "大量；许多",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "really": {
+      "phon": "'riːəli",
+      "meaning": "adv. 非常；确实；真正地",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "activity": {
+      "phon": "æk'tɪvɪtɪ",
+      "meaning": "n. 活动",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "chess": {
+      "phon": "tʃes",
+      "meaning": "n. 国际象棋",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "chinese chess": {
+      "phon": "/ˌtʃaɪˈniːz tʃes/",
+      "meaning": "中国象棋",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "funny": {
+      "phon": "'fʌni",
+      "meaning": "adj. 好笑的；奇怪的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "laugh": {
+      "phon": "lɑːf",
+      "meaning": "v. 笑；发笑 n. 笑声",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "different": {
+      "phon": "'dɪfrənt",
+      "meaning": "adj. 不同的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "violin": {
+      "phon": "ˌvaɪə'lɪn",
+      "meaning": "n. 小提琴",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "have fun": {
+      "phon": "/hæv fʌn/",
+      "meaning": "玩得高兴",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pink": {
+      "phon": "pɪŋk",
+      "meaning": "adj. & n. 粉红色(的)",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hat": {
+      "phon": "hæt",
+      "meaning": "n. 帽子",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "handsome": {
+      "phon": "'hænsəm",
+      "meaning": "adj. 英俊的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "knee": {
+      "phon": "niː",
+      "meaning": "n. 膝；膝盖",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "at night": {
+      "phon": "/ət ˈnaɪt/",
+      "meaning": "在夜晚",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "in the middle": {
+      "phon": "/ɪn ðə ˈmɪdl/",
+      "meaning": "中间；中部",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "grandchild": {
+      "phon": "'ɡræntʃaɪld",
+      "meaning": "n. (pl. grandchildren) (外)孙子；(外)孙女",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "son": {
+      "phon": "sʌn",
+      "meaning": "n. 儿子",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "next to": {
+      "phon": "/ˈnekst tə/",
+      "meaning": "紧邻；在……近旁",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hike": {
+      "phon": "haɪk",
+      "meaning": "v. & n. 远足；徒步旅行",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "go hiking": {
+      "phon": "/ɡəʊ ˈhaɪkɪŋ/",
+      "meaning": "远足；徒步旅行",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "ireland": {
+      "phon": "'aɪələnd",
+      "meaning": "爱尔兰",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hall": {
+      "phon": "hɔːl",
+      "meaning": "n. 礼堂；大厅",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "dining hall": {
+      "phon": "/ˈdaɪnɪŋ hɔːl/",
+      "meaning": "餐厅",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "in front of": {
+      "phon": "/ɪn ˈfrʌnt əv/",
+      "meaning": "在……前面",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "building": {
+      "phon": "'bɪldɪŋ",
+      "meaning": "n. 建筑物；房子",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "across": {
+      "phon": "ə'krɒs",
+      "meaning": "prep. & adv. 过；穿过",
+      "pos": "prep.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "across from": {
+      "phon": "/əˈkrɒs frəm/",
+      "meaning": "在对面",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "field": {
+      "phon": "fiːld",
+      "meaning": "n. 场地；田地",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "sports field": {
+      "phon": "/spɔːts fiːld/",
+      "meaning": "运动场",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "gym": {
+      "phon": "dʒɪm",
+      "meaning": "n. (=gymnasium) 体育馆；健身房；(尤指学校的)体育活动场所",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "office": {
+      "phon": "'ɒfɪs",
+      "meaning": "n. 办公室",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "large": {
+      "phon": "lɑːdʒ",
+      "meaning": "adj. 大的；大号的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "special": {
+      "phon": "'speʃl",
+      "meaning": "adj. 特别的；特殊的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "smart": {
+      "phon": "smɑːt",
+      "meaning": "adj. 智能的；聪明的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "whiteboard": {
+      "phon": "'waɪtbɔːd",
+      "meaning": "n. 白板；白色书写板",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "put up": {
+      "phon": "/pʊt ʌp/",
+      "meaning": "张贴；搭建",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "important": {
+      "phon": "ɪm'pɔːtnt",
+      "meaning": "adj. 重要的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "notice": {
+      "phon": "'nəʊtɪs",
+      "meaning": "n. 通知；注意 v. 注意到；意识到",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "locker": {
+      "phon": "'lɒkə(r)",
+      "meaning": "n. 有锁存物柜；寄物柜",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "drawer": {
+      "phon": "drɔː(r)",
+      "meaning": "n. 抽屉",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "at the back": {
+      "phon": "/ət ðə ˈbæk (əv)/",
+      "meaning": "在(……)后面",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "corner": {
+      "phon": "'kɔːnə(r)",
+      "meaning": "n. 角；墙角；街角",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "bookcase": {
+      "phon": "'bʊkkeɪs",
+      "meaning": "n. 书架；书柜",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "screen": {
+      "phon": "skriːn",
+      "meaning": "n. 屏幕；银幕",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "at school": {
+      "phon": "/ət skuːl/",
+      "meaning": "在学校",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "modern": {
+      "phon": "'mɒdn",
+      "meaning": "adj. 现代的；当代的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "do exercises": {
+      "phon": "/duː ˈeksəsaɪzɪz/",
+      "meaning": "做体操",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "amazing": {
+      "phon": "ə'meɪzɪŋ",
+      "meaning": "adj. 令人惊奇(惊喜或惊叹)的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "raise": {
+      "phon": "reɪz",
+      "meaning": "v. 使升高；提高",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "flag": {
+      "phon": "flæɡ",
+      "meaning": "n. 旗；旗帜",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "most": {
+      "phon": "məʊst",
+      "meaning": "adj. & pron. 大多数；最多；最大 adv. 最",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "change": {
+      "phon": "tʃeɪndʒ",
+      "meaning": "v. & n. 改变；变化",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "seat": {
+      "phon": "siːt",
+      "meaning": "n. 座位",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "delicious": {
+      "phon": "dɪ'lɪʃəs",
+      "meaning": "adj. 美味的；可口的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "how about": {
+      "phon": "/haʊ əˈbaʊt/",
+      "meaning": "……怎么样；如何",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "yours": {
+      "phon": "jɔːz",
+      "meaning": "pron. 你的；你们的(用于书信结尾签名前，常写作 Yours)",
+      "pos": "pron.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "similar": {
+      "phon": "'sɪmələ(r)",
+      "meaning": "adj. 类似的；相像的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "similar to": {
+      "phon": "/ˈsɪmələ tə/",
+      "meaning": "类似的；相像的",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "sound": {
+      "phon": "saʊnd",
+      "meaning": "v. 听起来；好像 n. 声音；响声",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "bye for now": {
+      "phon": "/baɪ fə naʊ/",
+      "meaning": "再见",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "biology": {
+      "phon": "baɪ'ɒlədʒi",
+      "meaning": "n. 生物学",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "it": {
+      "phon": "/ˌaɪ ˈtiː/",
+      "meaning": "abbr. (=information technology) 信息技术",
+      "pos": "abbr.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "geography": {
+      "phon": "dʒi'ɒɡrəfi",
+      "meaning": "n. 地理(学)",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "history": {
+      "phon": "'hɪstri",
+      "meaning": "n. 历史；历史课",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "boring": {
+      "phon": "'bɔːrɪŋ",
+      "meaning": "adj. 乏味的；令人生厌的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "useful": {
+      "phon": "'juːsfl",
+      "meaning": "adj. 有用的；有益的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "exciting": {
+      "phon": "ɪk'saɪtɪŋ",
+      "meaning": "adj. 令人激动的；使人兴奋的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "past": {
+      "phon": "pɑːst",
+      "meaning": "n. 过去；过去的事情 adj. 过去的 prep. 经过；越过",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "good with": {
+      "phon": "/ɡʊd wɪð/",
+      "meaning": "灵巧的；善于应付……的",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "number": {
+      "phon": "'nʌmbə(r)",
+      "meaning": "n. 数字；号码",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "help sb with": {
+      "phon": "/help ˈsʌmbədi wɪð/",
+      "meaning": "帮助某人做(某事)",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "reason": {
+      "phon": "'riːzn",
+      "meaning": "n. 原因；理由",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "listen to": {
+      "phon": "/ˈlɪsn tə/",
+      "meaning": "听；倾听",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "good at": {
+      "phon": "/ɡʊd ət/",
+      "meaning": "擅长",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "remember": {
+      "phon": "rɪ'membə(r)",
+      "meaning": "v. 记住；记起",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "everyone": {
+      "phon": "'evriwʌn",
+      "meaning": "pron. 每人；所有人",
+      "pos": "pron.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "as": {
+      "phon": "əz",
+      "meaning": "prep. 如同；作为 conj. 当……的时候；由于",
+      "pos": "prep.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "am": {
+      "phon": "/ˌeɪ ˈem/",
+      "meaning": "(=a.m.) 上午",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pm": {
+      "phon": "/ˌpiː ˈem/",
+      "meaning": "(=p.m.) 下午",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "french": {
+      "phon": "frentʃ",
+      "meaning": "n. 法语 adj. 法国的；法国人的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "excellent": {
+      "phon": "'eksələnt",
+      "meaning": "adj. 优秀的；极好的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "instrument": {
+      "phon": "'ɪnstrəmənt",
+      "meaning": "n. 器械；工具",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "singer": {
+      "phon": "'sɪŋə(r)",
+      "meaning": "n. 歌手",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "future": {
+      "phon": "'fjuːtʃə(r)",
+      "meaning": "n. 将来；未来",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "in the future": {
+      "phon": "/ɪn ðə ˈfjuːtʃə(r)/",
+      "meaning": "将来；未来",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "term": {
+      "phon": "tɜːm",
+      "meaning": "n. 学期",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "work out": {
+      "phon": "/wɜːk aʊt/",
+      "meaning": "计算出；解决",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "problem": {
+      "phon": "'prɒbləm",
+      "meaning": "n. 难题；困难",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "in class": {
+      "phon": "/ɪn klɑːs/",
+      "meaning": "课堂上",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "magic": {
+      "phon": "'mædʒɪk",
+      "meaning": "n. 魔法；魔力；魔术 adj. 有魔力的；有神奇力量的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "life": {
+      "phon": "laɪf",
+      "meaning": "n. 生活；生命",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "scientist": {
+      "phon": "'saɪəntɪst",
+      "meaning": "n. 科学家",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "canada": {
+      "phon": "'kænədə",
+      "meaning": "加拿大",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "club": {
+      "phon": "klʌb",
+      "meaning": "n. 俱乐部；社团",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "join": {
+      "phon": "dʒɔɪn",
+      "meaning": "v. 参加；加入",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "choose": {
+      "phon": "tʃuːz",
+      "meaning": "v. 选择；挑选",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "drama": {
+      "phon": "'drɑːmə",
+      "meaning": "n. 戏剧；戏剧表演",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "play chinese chess": {
+      "phon": "/pleɪ ˌtʃaɪˈniːz tʃes/",
+      "meaning": "下中国象棋",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "feeling": {
+      "phon": "'fiːlɪŋ",
+      "meaning": "n. 感觉；情感",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "news": {
+      "phon": "njuːz",
+      "meaning": "n. 消息；新闻",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "musical": {
+      "phon": "'mjuːzɪkl",
+      "meaning": "adj. 音乐的；有音乐天赋的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "musical instrument": {
+      "phon": "'mjuːzɪkl ˈɪnstrəmənt",
+      "meaning": "乐器",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "exactly": {
+      "phon": "ɪɡ'zæktli",
+      "meaning": "adv. 正是如此；准确地",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "drum": {
+      "phon": "drʌm",
+      "meaning": "n. 鼓",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "ability": {
+      "phon": "ə'bɪləti",
+      "meaning": "n. 能力；才能",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "paint": {
+      "phon": "peɪnt",
+      "meaning": "v. 用颜料画；在……上刷油漆 n. 油漆；颜料",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "climb": {
+      "phon": "klaɪm",
+      "meaning": "v. 攀登；爬",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "more": {
+      "phon": "mɔː(r)",
+      "meaning": "adj. & pron. 更多(的)",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "act": {
+      "phon": "ækt",
+      "meaning": "v. 扮演；行动 n. (戏剧等)一幕；行动",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "act out": {
+      "phon": "/ækt aʊt/",
+      "meaning": "表演",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "at home": {
+      "phon": "/ət həʊm/",
+      "meaning": "在家里",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "interested": {
+      "phon": "'ɪntrəstɪd",
+      "meaning": "adj. 感兴趣的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "interested in": {
+      "phon": "/ˈɪntrəstɪd ɪn/",
+      "meaning": "对……感兴趣",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "nature": {
+      "phon": "'neɪtʃə(r)",
+      "meaning": "n. 自然界；大自然",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "beef": {
+      "phon": "biːf",
+      "meaning": "n. 牛肉",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "soon": {
+      "phon": "suːn",
+      "meaning": "adv. 不久；很快",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "than": {
+      "phon": "ðən",
+      "meaning": "prep. & conj. (用以引出比较的第二部分)",
+      "pos": "prep.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "more than": {
+      "phon": "/mɔː ðən/",
+      "meaning": "多于",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "mind": {
+      "phon": "maɪnd",
+      "meaning": "n. 头脑；心思",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "fall": {
+      "phon": "fɔːl",
+      "meaning": "v. & n. 进入；掉落；跌倒 n. (美式)秋天",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "fall in love with": {
+      "phon": "/fɔːl ɪn lʌv wɪð/",
+      "meaning": "爱上……",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "take photos": {
+      "phon": "/teɪk ˈfəʊtəʊz/",
+      "meaning": "拍照",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "collect": {
+      "phon": "kə'lekt",
+      "meaning": "v. 收集；采集",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "insect": {
+      "phon": "'ɪnsekt",
+      "meaning": "n. 昆虫",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "discover": {
+      "phon": "dɪ'skʌvə(r)",
+      "meaning": "v. 发现；发觉",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "wildlife": {
+      "phon": "'waɪldlaɪf",
+      "meaning": "n. 野生动物；野生生物",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "make use of": {
+      "phon": "/meɪk juːz əv/",
+      "meaning": "使用……；利用……",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "shower": {
+      "phon": "'ʃaʊə(r)",
+      "meaning": "n. 淋浴；淋浴器 v. 洗淋浴",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "take a shower": {
+      "phon": "/teɪk ə ˈʃaʊə(r)/",
+      "meaning": "淋浴",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "get dressed": {
+      "phon": "/ɡet drest/",
+      "meaning": "穿衣服",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "brush": {
+      "phon": "brʌʃ",
+      "meaning": "v. (用刷子)刷；n. 刷子；画笔",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "tooth": {
+      "phon": "tuːθ",
+      "meaning": "n. (pl. teeth) 牙齿",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "duty": {
+      "phon": "'djuːti",
+      "meaning": "n. 值班；职责",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "on duty": {
+      "phon": "/ɒn ˈdjuːti/",
+      "meaning": "值班",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "usually": {
+      "phon": "'juːʒuəli",
+      "meaning": "adv. 通常地；一般地",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "get up": {
+      "phon": "/ɡet ʌp/",
+      "meaning": "起床；站起",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "reporter": {
+      "phon": "rɪ'pɔːtə(r)",
+      "meaning": "n. 记者",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "around": {
+      "phon": "ə'raʊnd",
+      "meaning": "prep. & adv. 大约；环绕；到处",
+      "pos": "prep.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "homework": {
+      "phon": "'həʊmwɜːk",
+      "meaning": "n. 家庭作业",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "go to bed": {
+      "phon": "/ɡəʊ tə bed/",
+      "meaning": "上床睡觉",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "saying": {
+      "phon": "'seɪɪŋ",
+      "meaning": "n. 谚语；格言",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "rise": {
+      "phon": "raɪz",
+      "meaning": "v. 起床；升起；增长 n. 增加；增强",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "stay": {
+      "phon": "steɪ",
+      "meaning": "v. 停留；待",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "routine": {
+      "phon": "ruː'tiːn",
+      "meaning": "n. 常规",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "restaurant": {
+      "phon": "'restrɒnt",
+      "meaning": "n. 餐馆；餐厅",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "housework": {
+      "phon": "'haʊswɜːk",
+      "meaning": "n. 家务劳动",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "while": {
+      "phon": "waɪl",
+      "meaning": "n. 一段时间；一会儿 conj. 在……期间；当……的时候",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "weekend": {
+      "phon": "ˌwiːk'end",
+      "meaning": "n. 周末",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "daily": {
+      "phon": "'deɪli",
+      "meaning": "adj. 每日的；日常的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "daily routine": {
+      "phon": "/ˈdeɪli ruːˈtiːn/",
+      "meaning": "日常生活",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "only": {
+      "phon": "'əʊnli",
+      "meaning": "adv. 只；仅",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "break": {
+      "phon": "breɪk",
+      "meaning": "n. 休息；间断 v. (使)破碎；损坏",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "finnish": {
+      "phon": "'fɪnɪʃ",
+      "meaning": "n. 芬兰语 adj. 芬兰的；芬兰人的；芬兰语的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "finish": {
+      "phon": "'fɪnɪʃ",
+      "meaning": "v. 结束；完成",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "hockey": {
+      "phon": "'hɒki",
+      "meaning": "n. 曲棍球",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "ice hockey": {
+      "phon": "aɪs 'hɒki",
+      "meaning": "冰球运动；冰上曲棍球",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "already": {
+      "phon": "ɔːl'redi",
+      "meaning": "adv. 已经；早已",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "dark": {
+      "phon": "dɑːk",
+      "meaning": "adj. 昏暗的；深色的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "outside": {
+      "phon": "ˌaʊt'saɪd",
+      "meaning": "adv. 在外面 adj. 外面的 prep. 在……外面",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "prepare": {
+      "phon": "prɪ'peə(r)",
+      "meaning": "v. 把……准备好；准备",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "helsinki": {
+      "phon": "hɛlˈsɪŋki",
+      "meaning": "赫尔辛基(芬兰首都)",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "finland": {
+      "phon": "'fɪnlənd",
+      "meaning": "芬兰",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "home economics": {
+      "phon": "ˌhəʊm ˌiːkəˈnɒmɪks",
+      "meaning": "家事经济",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "celebrate": {
+      "phon": "'selɪbreɪt",
+      "meaning": "v. 庆祝；庆贺",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "surprise": {
+      "phon": "sə'praɪz",
+      "meaning": "n. 惊奇；惊讶 v. 使感到意外",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "something": {
+      "phon": "'sʌmθɪŋ",
+      "meaning": "pron. 某事；某物",
+      "pos": "pron.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "sale": {
+      "phon": "seɪl",
+      "meaning": "n. 出售；销售",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "kilo": {
+      "phon": "'kiːləʊ",
+      "meaning": "n. 千克；公斤",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "yogurt": {
+      "phon": "'jɒɡət",
+      "meaning": "n. (=yoghurt) 酸奶",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "total": {
+      "phon": "'təʊtl",
+      "meaning": "n. 总数；合计 adj. 总的；全体的",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "price": {
+      "phon": "praɪs",
+      "meaning": "n. 价格",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "balloon": {
+      "phon": "bə'luːn",
+      "meaning": "n. 气球",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "chocolate": {
+      "phon": "'tʃɒklət",
+      "meaning": "n. 巧克力",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pizza": {
+      "phon": "'piːtsə",
+      "meaning": "n. 比萨饼",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "list": {
+      "phon": "lɪst",
+      "meaning": "v. 列表；列清单 n. 名单；清单",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "own": {
+      "phon": "əʊn",
+      "meaning": "adj. & pron. 自己的；本人的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "example": {
+      "phon": "ɪɡ'zɑːmpl",
+      "meaning": "n. 例子；范例",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "for example": {
+      "phon": "/fər ɪɡˈzɑːmpl/",
+      "meaning": "例如",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "language": {
+      "phon": "'læŋɡwɪdʒ",
+      "meaning": "n. 语言",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "international": {
+      "phon": "ˌɪntə'næʃnəl",
+      "meaning": "adj. 国际的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "mark": {
+      "phon": "mɑːk",
+      "meaning": "v. 做记号；纪念；打分 n. 记号",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "date": {
+      "phon": "deɪt",
+      "meaning": "n. 日子；日期",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "national": {
+      "phon": "'næʃnəl",
+      "meaning": "adj. 国家的；民族的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "found": {
+      "phon": "faʊnd",
+      "meaning": "v. 创建；创立",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "meaningful": {
+      "phon": "'miːnɪŋfl",
+      "meaning": "adj. 重要的；重大的",
+      "pos": "adj.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "make a wish": {
+      "phon": "/meɪk ə wɪʃ/",
+      "meaning": "许愿",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "village": {
+      "phon": "'vɪlɪdʒ",
+      "meaning": "n. 村庄；村镇",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "grow": {
+      "phon": "ɡrəʊ",
+      "meaning": "v. 成长；长大；增长",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "blow": {
+      "phon": "bləʊ",
+      "meaning": "v. 吹；刮",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "blow out": {
+      "phon": "/bləʊ aʊt/",
+      "meaning": "吹灭",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "enjoy": {
+      "phon": "ɪn'dʒɔɪ",
+      "meaning": "v. 享受……的乐趣；喜欢",
+      "pos": "v.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "height": {
+      "phon": "haɪt",
+      "meaning": "n. 身高；高度",
+      "pos": "n.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "later": {
+      "phon": "'leɪtə(r)",
+      "meaning": "adv. & adj. 以后(的)；后来(的)",
+      "pos": "adv.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "next time": {
+      "phon": "/nekst taɪm/",
+      "meaning": "下次",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "whom": {
+      "phon": "huːm",
+      "meaning": "pron. 谁；什么人",
+      "pos": "pron.",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "national day": {
+      "phon": "'næʃənəl deɪ",
+      "meaning": "国庆节",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "cpc founding day": {
+      "phon": "/ˌsiː piː ˈsiː ˈfaʊndɪŋ deɪ/",
+      "meaning": "中国共产党建党纪念日",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "pla day": {
+      "phon": "/ˌpiː el ˈeɪ deɪ/",
+      "meaning": "中国人民解放军建军节",
+      "pos": "",
+      "tag": "zk",
+      "exchange": ""
+    },
+    "apple": {
+      "phon": "",
+      "meaning": "n. 苹果",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "banana": {
+      "phon": "",
+      "meaning": "n. 香蕉",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "orange": {
+      "phon": "",
+      "meaning": "n. 橙子；橘子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "grape": {
+      "phon": "",
+      "meaning": "n. 葡萄",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "pear": {
+      "phon": "",
+      "meaning": "n. 梨",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "peach": {
+      "phon": "",
+      "meaning": "n. 桃子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "watermelon": {
+      "phon": "",
+      "meaning": "n. 西瓜",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "strawberry": {
+      "phon": "",
+      "meaning": "n. 草莓",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "tomato": {
+      "phon": "",
+      "meaning": "n. 西红柿",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "potato": {
+      "phon": "",
+      "meaning": "n. 土豆",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "rice": {
+      "phon": "",
+      "meaning": "n. 米饭；大米",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bread": {
+      "phon": "",
+      "meaning": "n. 面包",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "milk": {
+      "phon": "",
+      "meaning": "n. 牛奶",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "egg": {
+      "phon": "",
+      "meaning": "n. 鸡蛋",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "meat": {
+      "phon": "",
+      "meaning": "n. 肉",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "cake": {
+      "phon": "",
+      "meaning": "n. 蛋糕",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "water": {
+      "phon": "",
+      "meaning": "n. 水",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "juice": {
+      "phon": "",
+      "meaning": "n. 果汁",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "coffee": {
+      "phon": "",
+      "meaning": "n. 咖啡",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "tea": {
+      "phon": "",
+      "meaning": "n. 茶",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "cat": {
+      "phon": "",
+      "meaning": "n. 猫",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "dog": {
+      "phon": "",
+      "meaning": "n. 狗",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bird": {
+      "phon": "",
+      "meaning": "n. 鸟",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "rabbit": {
+      "phon": "",
+      "meaning": "n. 兔子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "horse": {
+      "phon": "",
+      "meaning": "n. 马",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "cow": {
+      "phon": "",
+      "meaning": "n. 奶牛",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "pig": {
+      "phon": "",
+      "meaning": "n. 猪",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "sheep": {
+      "phon": "",
+      "meaning": "n. 绵羊",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "monkey": {
+      "phon": "",
+      "meaning": "n. 猴子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "tiger": {
+      "phon": "",
+      "meaning": "n. 老虎",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "lion": {
+      "phon": "",
+      "meaning": "n. 狮子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "elephant": {
+      "phon": "",
+      "meaning": "n. 大象",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "panda": {
+      "phon": "",
+      "meaning": "n. 熊猫",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bear": {
+      "phon": "",
+      "meaning": "n. 熊",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "duck": {
+      "phon": "",
+      "meaning": "n. 鸭子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "red": {
+      "phon": "",
+      "meaning": "adj. 红色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "blue": {
+      "phon": "",
+      "meaning": "adj. 蓝色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "green": {
+      "phon": "",
+      "meaning": "adj. 绿色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "yellow": {
+      "phon": "",
+      "meaning": "adj. 黄色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "black": {
+      "phon": "",
+      "meaning": "adj. 黑色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "white": {
+      "phon": "",
+      "meaning": "adj. 白色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "purple": {
+      "phon": "",
+      "meaning": "adj. 紫色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "brown": {
+      "phon": "",
+      "meaning": "adj. 棕色的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "computer": {
+      "phon": "",
+      "meaning": "n. 电脑；计算机",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "phone": {
+      "phon": "",
+      "meaning": "n. 电话；手机",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "television": {
+      "phon": "",
+      "meaning": "n. 电视",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "camera": {
+      "phon": "",
+      "meaning": "n. 照相机",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bicycle": {
+      "phon": "",
+      "meaning": "n. 自行车",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bus": {
+      "phon": "",
+      "meaning": "n. 公共汽车",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "car": {
+      "phon": "",
+      "meaning": "n. 小汽车",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "train": {
+      "phon": "",
+      "meaning": "n. 火车",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "plane": {
+      "phon": "",
+      "meaning": "n. 飞机",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "ship": {
+      "phon": "",
+      "meaning": "n. 轮船",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "pen": {
+      "phon": "",
+      "meaning": "n. 钢笔",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "pencil": {
+      "phon": "",
+      "meaning": "n. 铅笔",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bag": {
+      "phon": "",
+      "meaning": "n. 书包；袋子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "desk": {
+      "phon": "",
+      "meaning": "n. 书桌",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "chair": {
+      "phon": "",
+      "meaning": "n. 椅子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "door": {
+      "phon": "",
+      "meaning": "n. 门",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "window": {
+      "phon": "",
+      "meaning": "n. 窗户",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "table": {
+      "phon": "",
+      "meaning": "n. 桌子",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "bed": {
+      "phon": "",
+      "meaning": "n. 床",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "clock": {
+      "phon": "",
+      "meaning": "n. 时钟",
+      "pos": "n.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "happy": {
+      "phon": "",
+      "meaning": "adj. 高兴的；快乐的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "sad": {
+      "phon": "",
+      "meaning": "adj. 伤心的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "big": {
+      "phon": "",
+      "meaning": "adj. 大的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "small": {
+      "phon": "",
+      "meaning": "adj. 小的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "tall": {
+      "phon": "",
+      "meaning": "adj. 高的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "short": {
+      "phon": "",
+      "meaning": "adj. 短的；矮的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "long": {
+      "phon": "",
+      "meaning": "adj. 长的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "new": {
+      "phon": "",
+      "meaning": "adj. 新的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "old": {
+      "phon": "",
+      "meaning": "adj. 旧的；年老的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "hot": {
+      "phon": "",
+      "meaning": "adj. 热的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "cold": {
+      "phon": "",
+      "meaning": "adj. 冷的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "fast": {
+      "phon": "",
+      "meaning": "adj. 快的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "slow": {
+      "phon": "",
+      "meaning": "adj. 慢的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "easy": {
+      "phon": "",
+      "meaning": "adj. 容易的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "hard": {
+      "phon": "",
+      "meaning": "adj. 困难的；硬的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "beautiful": {
+      "phon": "",
+      "meaning": "adj. 美丽的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "clever": {
+      "phon": "",
+      "meaning": "adj. 聪明的",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "kind": {
+      "phon": "",
+      "meaning": "adj. 友善的；n. 种类",
+      "pos": "adj.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "run": {
+      "phon": "",
+      "meaning": "v. 跑",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "jump": {
+      "phon": "",
+      "meaning": "v. 跳",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "swim": {
+      "phon": "",
+      "meaning": "v. 游泳",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "sing": {
+      "phon": "",
+      "meaning": "v. 唱歌",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "dance": {
+      "phon": "",
+      "meaning": "v. 跳舞",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "draw": {
+      "phon": "",
+      "meaning": "v. 画画",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "read": {
+      "phon": "",
+      "meaning": "v. 读；阅读",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "write": {
+      "phon": "",
+      "meaning": "v. 写",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "sleep": {
+      "phon": "",
+      "meaning": "v. 睡觉",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "eat": {
+      "phon": "",
+      "meaning": "v. 吃",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "drink": {
+      "phon": "",
+      "meaning": "v. 喝",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "walk": {
+      "phon": "",
+      "meaning": "v. 走；散步",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "play": {
+      "phon": "",
+      "meaning": "v. 玩；踢（球）",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "work": {
+      "phon": "",
+      "meaning": "v. 工作",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "study": {
+      "phon": "",
+      "meaning": "v. 学习",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "help": {
+      "phon": "",
+      "meaning": "v. 帮助",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "love": {
+      "phon": "",
+      "meaning": "v. 爱；喜爱",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "like": {
+      "phon": "",
+      "meaning": "v. 喜欢",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "listen": {
+      "phon": "",
+      "meaning": "v. 听",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    },
+    "speak": {
+      "phon": "",
+      "meaning": "v. 说；讲",
+      "pos": "v.",
+      "tag": "common",
+      "exchange": ""
+    }
+  }
+}

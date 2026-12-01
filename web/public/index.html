@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 欢迎页</title>
+<link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>七年级上册 · 背单词</h1><small>每天一小步，单词记得住</small></div>
+    </div>
+    <span class="pill" id="todayPill">今天</span>
+  </div>
+
+  <div id="loading" class="card center">正在准备今天的任务…</div>
+
+  <div id="main" class="hidden">
+    <div class="card tint-yellow">
+      <div class="row between">
+        <div>
+          <h2>今天的任务</h2>
+          <small id="dayLabel"></small>
+        </div>
+        <div id="stampBox"></div>
+      </div>
+      <div class="grid three" style="margin-top:18px">
+        <div class="stat"><div class="num" id="newNum">0</div><div class="label">新词</div></div>
+        <div class="stat"><div class="num" id="reviewNum">0</div><div class="label">复习</div></div>
+        <div class="stat"><div class="num" id="doneNum">0</div><div class="label">已完成</div></div>
+      </div>
+      <div class="progress" style="margin-top:18px"><i id="progressBar"></i></div>
+      <p class="muted" id="taskHint" style="margin-top:12px;margin-bottom:0"></p>
+    </div>
+
+    <div class="grid two">
+      <div class="card tint-pink center">
+        <h2>开始背词</h2>
+        <p class="muted">看单词、读例句，四选一答一答</p>
+        <label style="display:inline-flex;align-items:center;gap:8px;margin:4px 0 14px;font-size:14px;color:var(--ink-soft);cursor:pointer">
+          <input type="checkbox" id="useCustomChk" style="width:16px;height:16px;accent-color:var(--primary)"> 使用自定义单词本
+        </label>
+        <a class="btn primary lg" id="learnBtn" href="/learn">开始背词</a>
+      </div>
+      <div class="card tint-blue center">
+        <h2>进入考试</h2>
+        <p class="muted" id="examWindowText">限时答题，交卷后统一判分</p>
+        <button class="btn lg" id="examBtn">进入考试</button>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card tint-mint center">
+        <h2>单词本</h2>
+        <p class="muted" id="wordbookHint">已掌握单词与自定义词汇</p>
+        <a class="btn lg" href="/wordbook">打开单词本</a>
+      </div>
+      <div class="card tint-blue center">
+        <h2>错词本</h2>
+        <p class="muted" id="wrongbookHint">错误次数 &gt; 1 的单词，可独立背诵</p>
+        <a class="btn lg" href="/wrongbook">打开错词本</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h3>学习小档案</h3>
+        <span class="pill" id="stampPill"></span>
+      </div>
+      <div class="grid four" style="margin-top:14px">
+        <div class="stat"><div class="num" id="masteredNum">0</div><div class="label">已掌握词数</div></div>
+        <div class="stat"><div class="num" id="masteredRate">0%</div><div class="label">掌握率</div></div>
+        <div class="stat"><div class="num" id="accNum">—</div><div class="label">今日正确率</div></div>
+        <div class="stat"><div class="num" id="streakNum">0</div><div class="label">连续学习天数</div></div>
+      </div>
+      <div class="divider"></div>
+      <p class="muted" id="lastExam" style="margin-bottom:0"></p>
+    </div>
+  </div>
+</div>
+
+<div class="dev-fab">
+  <button class="btn sm ghost" id="devBtn">开发者模式</button>
+</div>
+
+<div id="modal" class="modal-mask hidden">
+  <div class="modal">
+    <h2>管理者入口</h2>
+    <p class="muted">请输入四位口令</p>
+    <input class="pass-input" id="passInput" type="password" inputmode="numeric" maxlength="4" placeholder="····" autocomplete="off">
+    <div class="err" id="passErr"></div>
+    <div class="row between">
+      <button class="btn sm ghost" id="passCancel">取消</button>
+      <button class="btn sm primary" id="passOk">进入</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('book', '#4A3200');
+  var boot = null;
+
+  /** v4：自定义单词本开关 → 决定「开始背词」进入的作用域。 */
+  function applyLearnScope() {
+    var on = document.getElementById('useCustomChk').checked;
+    document.getElementById('learnBtn').href = on ? '/learn?scope=custom' : '/learn';
+    try { window.localStorage.setItem('wb_use_custom', on ? '1' : '0'); } catch (e) {}
+  }
+  document.getElementById('useCustomChk').addEventListener('change', applyLearnScope);
+
+  WB.startSession();
+
+  function render(d) {
+    boot = d;
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('todayPill').textContent = d.date + ' ' + d.dayLabel;
+    document.getElementById('dayLabel').textContent = d.date + ' ' + d.dayLabel + ' · 今日任务';
+    document.getElementById('newNum').textContent = d.todayTask.newCount;
+    document.getElementById('reviewNum').textContent = d.todayTask.reviewCount;
+    document.getElementById('doneNum').textContent = d.todayTask.done + ' / ' + d.todayTask.total;
+    var pct = d.todayTask.total ? Math.round(d.todayTask.done / d.todayTask.total * 100) : (d.todayTask.completed ? 100 : 0);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('masteredNum').textContent = d.stamps.mastered;
+    document.getElementById('masteredRate').textContent = d.stamps.masteredRate + '%';
+    document.getElementById('accNum').textContent = d.stamps.dailyAccuracy + '%';
+    document.getElementById('streakNum').textContent = d.stamps.streakDays;
+    document.getElementById('stampPill').textContent = d.stamps.weeklyBadge ? '本周奖章已获得' : '本周奖章待解锁';
+    document.getElementById('stampBox').innerHTML = d.todayTask.completed
+      ? WB.stampHTML('今日完成', d.date)
+      : '';
+    var hint;
+    if (d.todayTask.total === 0) hint = '今天没有安排背词任务，可在开发者后台调整每日新词数与复习数；周末任意一天都可以考试。';
+    else if (d.todayTask.completed) hint = '今天的任务已经完成，真棒！想再练练可以点「开始背词」。';
+    else hint = '今天共 ' + d.todayTask.total + ' 题，建议 15 分钟内完成；周末任意一天都可以考试。';
+    document.getElementById('taskHint').textContent = hint;
+    document.getElementById('examWindowText').textContent = '开放时段：' + d.examWindow + ' · 限时 ' + d.config.exam.durationMin + ' 分钟 / ' + d.config.exam.questionCount + ' 题';
+    document.getElementById('examBtn').textContent = d.examActive ? '继续未完成的考试' : '进入考试';
+    document.getElementById('learnBtn').textContent = d.todayTask.completed ? '再背一轮' : '开始背词';
+    // v4：开关初值 localStorage 优先，后台配置为默认；同步单词本 / 错词本入口数量
+    var saved = null;
+    try { saved = window.localStorage.getItem('wb_use_custom'); } catch (e) {}
+    document.getElementById('useCustomChk').checked = saved === null
+      ? !!(d.config.wordbook && d.config.wordbook.useCustom) : saved === '1';
+    applyLearnScope();
+    if (d.counts) {
+      document.getElementById('wordbookHint').textContent = '已掌握单词 + 自定义词汇（自定义 ' + d.counts.customWords + ' 词）';
+      document.getElementById('wrongbookHint').textContent = '错误次数 > 1 的单词（' + d.counts.wrongbook + ' 词，一次默认 10 词）';
+    }
+    WB.api('/api/exam/result').then(function (r) {
+      document.getElementById('lastExam').textContent = '上次考试：' + WB.fmtTime(r.record.startedAt) + '，得分 ' + r.record.score + ' 分（正确率 ' + r.record.accuracy + '%）。';
+    }).catch(function () {
+      document.getElementById('lastExam').textContent = '还没有考试记录，准备好了就去试试吧。';
+    });
+  }
+
+  WB.api('/api/bootstrap').then(render).catch(function (e) {
+    document.getElementById('loading').textContent = '加载失败：' + e.message;
+  });
+
+  document.getElementById('examBtn').addEventListener('click', function () {
+    if (boot && !boot.examOpen) { WB.toast('考试开放时段：' + boot.examWindow); return; }
+    location.href = '/exam';
+  });
+
+  var modal = document.getElementById('modal');
+  var input = document.getElementById('passInput');
+  var err = document.getElementById('passErr');
+  var lockTimer = null;
+
+  function startLock(seconds) {
+    var left = seconds;
+    var btn = document.getElementById('passOk');
+    btn.disabled = true;
+    input.disabled = true;
+    err.textContent = '已锁定，请 ' + left + ' 秒后再试';
+    clearInterval(lockTimer);
+    lockTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(lockTimer);
+        btn.disabled = false; input.disabled = false;
+        err.textContent = '可以重新输入了';
+      } else err.textContent = '已锁定，请 ' + left + ' 秒后再试';
+    }, 1000);
+  }
+
+  document.getElementById('devBtn').addEventListener('click', function () {
+    modal.classList.remove('hidden');
+    err.textContent = ''; input.value = ''; input.focus();
+  });
+  document.getElementById('passCancel').addEventListener('click', function () {
+    modal.classList.add('hidden');
+  });
+  document.getElementById('passOk').addEventListener('click', submitPass);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitPass(); });
+
+  function submitPass() {
+    var v = input.value.trim();
+    if (!/^\d{4}$/.test(v)) { err.textContent = '请输入四位数字口令'; return; }
+    WB.api('/api/admin/auth', { method: 'POST', body: { passcode: v } }).then(function (r) {
+      sessionStorage.setItem('wb_admin_token', r.token);
+      location.href = '/admin';
+    }).catch(function (e) {
+      err.textContent = e.message;
+      input.value = '';
+      if (/锁定 60 秒|已锁定/.test(e.message)) startLock(60);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 成绩页</title>
+<link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+<div class="wrap narrow">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>考试成绩</h1><small>看看这次做得怎么样</small></div>
+    </div>
+    <a class="btn sm ghost" href="/index">返回欢迎页</a>
+  </div>
+
+  <div id="loading" class="card center">正在读取成绩…</div>
+
+  <div id="main" class="hidden">
+    <div class="card center" id="scoreCard">
+      <div id="stampBox"></div>
+      <div style="font-size:64px;font-weight:800;color:#F08C00;line-height:1.1;margin-top:14px" id="score">0</div>
+      <div class="muted">得分（满分 100）</div>
+      <p id="scoreWord" style="margin-top:12px;font-weight:700"></p>
+    </div>
+
+    <div class="card">
+      <div class="grid four">
+        <div class="stat"><div class="num" id="accuracy">0%</div><div class="label">正确率</div></div>
+        <div class="stat"><div class="num" id="correctCount">0</div><div class="label">答对题数</div></div>
+        <div class="stat"><div class="num" id="questionCount">0</div><div class="label">总题量</div></div>
+        <div class="stat"><div class="num" id="duration">0:00</div><div class="label">用时</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row between">
+        <span class="muted">开始时间：<span id="startedAt"></span></span>
+        <span class="muted">交卷时间：<span id="endedAt"></span></span>
+      </div>
+      <div class="row between" style="margin-top:10px">
+        <span class="muted" id="autoTag"></span>
+        <span id="switchTag"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>错题清单</h3>
+      <p class="muted" id="wrongSummary" style="margin-top:8px"></p>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl">
+          <thead><tr><th>单词</th><th>你的答案</th><th>正确答案</th><th>词义</th><th>题型</th></tr></thead>
+          <tbody id="wrongBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card center">
+      <a class="btn primary lg" href="/index">回到欢迎页</a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('trophy', '#4A3200');
+  WB.startSession();
+
+  var params = new URLSearchParams(location.search);
+  var id = params.get('examId') || sessionStorage.getItem('wb_last_exam') || '';
+  var url = '/api/exam/result' + (id ? '?examId=' + encodeURIComponent(id) : '');
+
+  WB.api(url).then(function (d) {
+    var r = d.record;
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('score').textContent = r.score;
+    document.getElementById('accuracy').textContent = r.accuracy + '%';
+    document.getElementById('correctCount').textContent = r.correctCount;
+    document.getElementById('questionCount').textContent = r.questionCount;
+    document.getElementById('duration').textContent = WB.fmtClock(r.durationSec);
+    document.getElementById('startedAt').textContent = WB.fmtTime(r.startedAt);
+    document.getElementById('endedAt').textContent = WB.fmtTime(r.endedAt);
+    document.getElementById('autoTag').textContent = r.auto ? '本场为到时自动交卷' : '本场为主动交卷';
+    var sw = Number(r.switchCount) || 0;
+    document.getElementById('switchTag').innerHTML = sw > 3
+      ? '<span class="tag warn">切屏 / 刷新 ' + sw + ' 次（超过 3 次）</span>'
+      : '<span class="tag ok">切屏 / 刷新 ' + sw + ' 次</span>';
+    document.getElementById('stampBox').innerHTML = WB.stampHTML(
+      r.score >= 90 ? '太棒了' : (r.score >= 70 ? '不错哦' : '继续加油'),
+      String(r.startedAt).slice(0, 10), r.score < 70
+    );
+    document.getElementById('scoreWord').textContent = r.score >= 90
+      ? '这一场发挥得很稳，继续保持！'
+      : (r.score >= 70 ? '不错，错词再看一遍就更牢啦。' : '别着急，把错词再练一练就进步啦。');
+    document.getElementById('wrongSummary').textContent = '共 ' + (r.wrong || []).length + ' 道错题，逐题对照如下。';
+    var body = document.getElementById('wrongBody');
+    if (!r.wrong || !r.wrong.length) {
+      body.innerHTML = '<tr><td colspan="5" class="center muted">全部答对，没有错题</td></tr>';
+    } else {
+      body.innerHTML = r.wrong.map(function (w) {
+        return '<tr><td><strong>' + WB.esc(w.word) + '</strong></td>' +
+          '<td>' + WB.esc(w.chosen || '未作答') + '</td>' +
+          '<td>' + WB.esc(w.correct) + '</td>' +
+          '<td>' + WB.esc(w.meaning) + '</td>' +
+          '<td>' + WB.esc(WB.qTypeName(w.qType)) + '</td></tr>';
+      }).join('');
+    }
+  }).catch(function (e) {
+    document.getElementById('loading').innerHTML = '<p>还没有可显示的成绩：' + WB.esc(e.message) + '</p><a class="btn primary" href="/index" style="margin-top:12px">回到欢迎页</a>';
+  });
+})();
+</script>
+</body>
+</html>

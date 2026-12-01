@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: word-recite
+    runtime: node
+    plan: free
+    rootDir: web
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

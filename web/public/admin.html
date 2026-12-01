@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 管理页</title>
+<link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+<div class="wrap wide">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo"></span>
+      <div><h1>家长管理页</h1><small>参数设置 · 学习看板 · 数据导出</small></div>
+    </div>
+    <button class="btn sm ghost" id="exitBtn">退出回欢迎页</button>
+  </div>
+
+  <div id="gate" class="card narrow hidden" style="max-width:460px;margin:40px auto">
+    <h2 class="center">请输入管理口令</h2>
+    <p class="center muted">连续输错 3 次将锁定 60 秒</p>
+    <input class="pass-input" id="passInput" type="password" inputmode="numeric" maxlength="4" placeholder="····" autocomplete="off">
+    <div class="err center" id="passErr"></div>
+    <div class="center"><button class="btn primary" id="passOk">进入管理页</button></div>
+  </div>
+
+  <div id="panelWrap" class="hidden">
+    <div class="tabs">
+      <button class="tab active" data-tab="config">参数设置</button>
+      <button class="tab" data-tab="stats">学习总览</button>
+      <button class="tab" data-tab="wrong">错词明细</button>
+      <button class="tab" data-tab="exams">考试记录</button>
+      <button class="tab" data-tab="export">导出与复核</button>
+    </div>
+
+    <div id="tab-config" class="panel active">
+      <div class="card">
+        <h3>每日任务量</h3>
+        <div class="grid two" style="margin-top:14px">
+          <div><label class="field">每日新词数（0–20）</label><input class="inp" id="dailyNew" type="number" min="0" max="20"><div class="hint">今日词数 = 新词数 + 复习数，卡片张数与练习词表同步变化；保存后学生端刷新即生效</div></div>
+          <div><label class="field">每日复习数（0–30）</label><input class="inp" id="dailyReview" type="number" min="0" max="30"><div class="hint">两项都设为 0 表示今天不安排任务</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>阶段 B 题型数目</h3>
+        <p class="hint" style="margin-top:6px">四项全填 0 = 自动模式（本轮每个词 1 题、四种题型轮转）；填写具体数字后，练习总题量 = 四项之和。</p>
+        <div class="grid four" style="margin-top:14px">
+          <div><label class="field">看词选义</label><input class="inp" id="qcWordToZh" type="number" min="0" max="60"></div>
+          <div><label class="field">看义选词</label><input class="inp" id="qcZhToWord" type="number" min="0" max="60"></div>
+          <div><label class="field">句中选择</label><input class="inp" id="qcSentenceFill" type="number" min="0" max="60"></div>
+          <div><label class="field">中译英填写</label><input class="inp" id="qcZhToEnWrite" type="number" min="0" max="60"></div>
+        </div>
+        <div class="hint">「中译英填写」为手动输入英文，判分不区分大小写与符号；四项之和不超过 120。</div>
+      </div>
+      <div class="card">
+        <h3>v4 · 错题重出 / 词本 / 联网</h3>
+        <p class="hint" style="margin-top:6px">阶段 B 答错后间隔若干题换题型重出，直到答对或达上限；错词本与自定义词本参数在此设置。</p>
+        <div class="grid four" style="margin-top:14px">
+          <div><label class="field">重出间隔（2–3 题）</label><input class="inp" id="retryGap" type="number" min="2" max="3"></div>
+          <div><label class="field">每词重出上限（1–10）</label><input class="inp" id="maxRetry" type="number" min="1" max="10"></div>
+          <div><label class="field">单次总补题上限（5–60）</label><input class="inp" id="maxRetryTotal" type="number" min="5" max="60"></div>
+          <div><label class="field">错词本每轮词量（0–30）</label><input class="inp" id="batchSize" type="number" min="0" max="30"></div>
+          <div><label class="field">错词收录阈值（次数 ≥）</label><input class="inp" id="wrongbookThreshold" type="number" min="1" max="99"></div>
+          <div><label class="field">联网超时（毫秒）</label><input class="inp" id="networkTimeoutMs" type="number" min="1000" max="30000" step="500"></div>
+          <div><label class="field">默认使用自定义词本</label><select class="inp" id="useCustom"><option value="0">否</option><option value="1">是</option></select></div>
+          <div><label class="field">联网查词 / 复核</label><select class="inp" id="networkEnabled"><option value="1">开启（仅录入与复核联网）</option><option value="0">关闭（纯离线）</option></select></div>
+        </div>
+        <div class="hint">关闭联网后仍可加词（中文释义走本地词典、例句与英音留空手填）；日常背诵、练习、考试、统计全程离线可用。重出题每次答错都会累加错误次数，答对不回退历史次数。</div>
+      </div>
+      <div class="card">
+        <h3>考试设置</h3>
+        <div class="grid two" style="margin-top:14px">
+          <div><label class="field">开放时段</label><input class="inp" id="window" type="text" placeholder="每天 00:00-23:59"><div class="hint">可写「周末 08:00-21:00」（周六、周日任意一天）、「周六、周日」「周日 08:00-21:00」「周一至周五 18:00-20:00」</div></div>
+          <div><label class="field">组卷范围</label><select class="inp" id="scope"><option value="week">本周新词＋历史错词</option><option value="all">全部已学单词</option></select></div>
+          <div><label class="field">限时（5–40 分钟）</label><input class="inp" id="durationMin" type="number" min="5" max="40"></div>
+          <div><label class="field">题量（10–60 题）</label><input class="inp" id="questionCount" type="number" min="10" max="60"></div>
+        </div>
+        <div class="grid three" style="margin-top:14px">
+          <div><label class="field">英译中占比</label><input class="inp" id="rEn2zh" type="number" min="0" max="100"></div>
+          <div><label class="field">中译英占比</label><input class="inp" id="rZh2en" type="number" min="0" max="100"></div>
+          <div><label class="field">选词填空占比</label><input class="inp" id="rCloze" type="number" min="0" max="100"></div>
+        </div>
+        <div class="hint">按题量取整后自动补齐，三项之和大于 0 即可</div>
+      </div>
+      <div class="card">
+        <h3>学习计划</h3>
+        <div class="grid two" style="margin-top:14px">
+          <div><label class="field">计划起点</label><input class="inp" id="startDate" type="date"></div>
+          <div><label class="field">周数（默认 6 周覆盖 277 词）</label><input class="inp" id="weeks" type="number" min="1" max="52"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary lg" id="saveBtn">保存设置</button>
+        <span class="muted" id="saveHint"></span>
+      </div>
+    </div>
+
+    <div id="tab-stats" class="panel">
+      <div class="card">
+        <div class="row between"><h3>学习总览</h3><button class="btn sm ghost" id="refreshStats">刷新</button></div>
+        <div class="grid four" style="margin-top:14px" id="statGrid"></div>
+        <div class="divider"></div>
+        <p class="muted" id="schemaInfo"></p>
+      </div>
+      <div class="card">
+        <h3>会话明细（最近 60 次）</h3>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>会话编号</th><th>进入时间</th><th>退出时间</th><th>单次时长</th></tr></thead>
+            <tbody id="sessionBody"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:12px">口径：进入为欢迎页加载时刻，同一会话刷新不重复计；退出为关闭页面或心跳中断 5 分钟；单次时长超过 2 小时按 2 小时截断。</p>
+      </div>
+    </div>
+
+    <div id="tab-wrong" class="panel">
+      <div class="card">
+        <div class="row between">
+          <h3>错词明细</h3>
+          <div class="row">
+            <button class="btn sm ghost" id="refreshWrong">刷新</button>
+            <button class="btn sm primary" id="exportWordBtn">导出 Word（.docx）</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:8px" id="wrongTotal"></p>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>单词</th><th>词义</th><th>所属单元</th><th>错误次数</th><th>最近错误时间</th><th>曾错题型</th><th>已记忆</th></tr></thead>
+            <tbody id="wrongBody"></tbody>
+          </table>
+        </div>
+        <div id="wordExportResult" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div id="tab-exams" class="panel">
+      <div class="card">
+        <div class="row between">
+          <h3>考试记录</h3>
+          <div class="row"><input class="inp" id="examDate" type="date" style="width:180px"><button class="btn sm ghost" id="refreshExams">筛选</button></div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>考试编号</th><th>开始</th><th>结束</th><th>用时</th><th>题量</th><th>得分</th><th>正确率</th><th>切屏</th></tr></thead>
+            <tbody id="examBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-export" class="panel">
+      <div class="card">
+        <h3>导出 CSV</h3>
+        <p class="muted">导出学习记录、考试记录、错词明细三份 CSV，保存到 export 目录，Excel 可直接打开。</p>
+        <button class="btn primary" id="exportBtn" style="margin-top:12px">立即导出</button>
+        <div id="exportResult" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h3>发音复核（联网）</h3>
+        <p class="muted">对内置 277 词、554 条例句与全部自定义词做朗读文本标准化体检，生成可追溯的复核报告；例句层无真人音频，走本地语音合成朗读。仅此刻联网，不上传任何学习记录。</p>
+        <label style="display:inline-flex;align-items:center;gap:8px;margin:10px 0;font-size:14px;color:var(--ink-soft);cursor:pointer">
+          <input type="checkbox" id="verifyAudioChk" style="width:16px;height:16px"> 同时补下载缺失的英音音频缓存（较慢，需联网）
+        </label>
+        <div><button class="btn primary" id="verifyBtn">开始复核</button></div>
+        <div id="verifyResult" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h3>清空学习进度</h3>
+        <p class="muted">会先自动备份 data 目录，再清空每词记忆盒、连对记录、掌握标记与错词本。按数据规则，sessions / events / exams 原始日志只追加、不可清空，会完整保留。</p>
+        <button class="btn danger" id="resetBtn" style="margin-top:12px">清空进度</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('logo').innerHTML = WB.icon('shield', '#4A3200');
+  WB.startSession();
+
+  var gate = document.getElementById('gate');
+  var panelWrap = document.getElementById('panelWrap');
+  var input = document.getElementById('passInput');
+  var err = document.getElementById('passErr');
+  var lockTimer = null;
+  var currentConfig = null;
+
+  function headers() { return WB.adminHeaders(); }
+
+  function gateMode() {
+    gate.classList.remove('hidden');
+    panelWrap.classList.add('hidden');
+    input.focus();
+  }
+  function panelMode() {
+    gate.classList.add('hidden');
+    panelWrap.classList.remove('hidden');
+    loadConfig();
+    loadStats();
+  }
+
+  function startLock() {
+    var left = 60, btn = document.getElementById('passOk');
+    btn.disabled = true; input.disabled = true;
+    clearInterval(lockTimer);
+    err.textContent = '已锁定，请 ' + left + ' 秒后再试';
+    lockTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(lockTimer); btn.disabled = false; input.disabled = false;
+        err.textContent = '可以重新输入了';
+      } else err.textContent = '已锁定，请 ' + left + ' 秒后再试';
+    }, 1000);
+  }
+
+  function submitPass() {
+    var v = input.value.trim();
+    if (!/^\d{4}$/.test(v)) { err.textContent = '请输入四位数字口令'; return; }
+    WB.api('/api/admin/auth', { method: 'POST', body: { passcode: v } }).then(function (r) {
+      sessionStorage.setItem('wb_admin_token', r.token);
+      panelMode();
+    }).catch(function (e) {
+      err.textContent = e.message; input.value = '';
+      if (/锁定 60 秒|已锁定/.test(e.message)) startLock();
+    });
+  }
+  document.getElementById('passOk').addEventListener('click', submitPass);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitPass(); });
+  document.getElementById('exitBtn').addEventListener('click', function () {
+    sessionStorage.removeItem('wb_admin_token');
+    location.href = '/index';
+  });
+
+  // Tab 切换
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('active'); });
+      Array.prototype.forEach.call(panels, function (p) { p.classList.remove('active'); });
+      t.classList.add('active');
+      document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+      if (t.dataset.tab === 'stats') loadStats();
+      if (t.dataset.tab === 'wrong') loadWrong();
+      if (t.dataset.tab === 'exams') loadExams();
+    });
+  });
+
+  function unauthorized(e) {
+    if (/未验证|已过期/.test(e.message)) {
+      sessionStorage.removeItem('wb_admin_token');
+      gateMode();
+      err.textContent = '登录已过期，请重新输入口令';
+      return true;
+    }
+    return false;
+  }
+
+  function loadConfig() {
+    WB.api('/api/admin/config', { headers: headers() }).then(function (d) {
+      currentConfig = d.config;
+      document.getElementById('dailyNew').value = d.config.dailyNew;
+      document.getElementById('dailyReview').value = d.config.dailyReview;
+      document.getElementById('window').value = d.config.exam.window;
+      document.getElementById('scope').value = d.config.exam.scope || 'week';
+      document.getElementById('durationMin').value = d.config.exam.durationMin;
+      document.getElementById('questionCount').value = d.config.exam.questionCount;
+      document.getElementById('rEn2zh').value = d.config.exam.typeRatio.en2zh;
+      document.getElementById('rZh2en').value = d.config.exam.typeRatio.zh2en;
+      document.getElementById('rCloze').value = d.config.exam.typeRatio.cloze;
+      document.getElementById('startDate').value = d.config.plan.startDate || '';
+      document.getElementById('weeks').value = d.config.plan.weeks;
+      var qc = (d.config.quiz && d.config.quiz.typeCounts) || {};
+      document.getElementById('qcWordToZh').value = Number(qc.word_to_zh) || 0;
+      document.getElementById('qcZhToWord').value = Number(qc.zh_to_word) || 0;
+      document.getElementById('qcSentenceFill').value = Number(qc.sentence_fill) || 0;
+      document.getElementById('qcZhToEnWrite').value = Number(qc.zh_to_en_write) || 0;
+      // v4 新增配置
+      var q = d.config.quiz || {};
+      document.getElementById('retryGap').value = Number(q.retryGap) || 2;
+      document.getElementById('maxRetry').value = Number(q.maxRetry) || 3;
+      document.getElementById('maxRetryTotal').value = Number(q.maxRetryTotal) || 30;
+      var wb = d.config.wrongbook || {};
+      document.getElementById('batchSize').value = Number(wb.batchSize) || 0;
+      document.getElementById('wrongbookThreshold').value = Number(wb.threshold) || 2;
+      var net = d.config.network || {};
+      document.getElementById('networkTimeoutMs').value = Number(net.timeoutMs) || 5000;
+      document.getElementById('networkEnabled').value = net.enabled === false ? '0' : '1';
+      document.getElementById('useCustom').value = (d.config.wordbook && d.config.wordbook.useCustom) ? '1' : '0';
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('读取配置失败：' + e.message); });
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    var body = {
+      dailyNew: Number(document.getElementById('dailyNew').value),
+      dailyReview: Number(document.getElementById('dailyReview').value),
+      window: document.getElementById('window').value.trim(),
+      scope: document.getElementById('scope').value,
+      durationMin: Number(document.getElementById('durationMin').value),
+      questionCount: Number(document.getElementById('questionCount').value),
+      typeRatio: {
+        en2zh: Number(document.getElementById('rEn2zh').value),
+        zh2en: Number(document.getElementById('rZh2en').value),
+        cloze: Number(document.getElementById('rCloze').value)
+      },
+      plan: { startDate: document.getElementById('startDate').value },
+      weeks: Number(document.getElementById('weeks').value),
+      quiz: {
+        typeCounts: {
+          word_to_zh: Number(document.getElementById('qcWordToZh').value),
+          zh_to_word: Number(document.getElementById('qcZhToWord').value),
+          sentence_fill: Number(document.getElementById('qcSentenceFill').value),
+          zh_to_en_write: Number(document.getElementById('qcZhToEnWrite').value)
+        }
+      },
+      // v4 新增配置
+      retryGap: Number(document.getElementById('retryGap').value),
+      maxRetry: Number(document.getElementById('maxRetry').value),
+      maxRetryTotal: Number(document.getElementById('maxRetryTotal').value),
+      batchSize: Number(document.getElementById('batchSize').value),
+      wrongbookThreshold: Number(document.getElementById('wrongbookThreshold').value),
+      networkTimeoutMs: Number(document.getElementById('networkTimeoutMs').value),
+      networkEnabled: document.getElementById('networkEnabled').value === '1',
+      useCustom: document.getElementById('useCustom').value === '1'
+    };
+    WB.api('/api/admin/config', { method: 'POST', headers: headers(), body: body }).then(function () {
+      document.getElementById('saveHint').textContent = '已保存，学生端刷新即生效。';
+      WB.toast('设置已保存');
+      loadConfig();
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('保存失败：' + e.message); });
+  });
+
+  function loadStats() {
+    WB.api('/api/admin/stats', { headers: headers() }).then(function (d) {
+      var latest = d.sessions && d.sessions.length ? d.sessions[0] : null;
+      var stats = [
+        ['今日正确率', d.dailyAccuracy.accuracy + '%'],
+        ['今日作答', d.dailyAccuracy.answered + ' 题'],
+        ['已掌握词数', d.mastered + ' / 277'],
+        ['掌握率', d.masteredRate + '%'],
+        ['连续学习', d.streakDays + ' 天'],
+        ['累计作答', d.totalAnswered + ' 题'],
+        ['最近进入', latest && latest.enterAt ? WB.fmtTime(latest.enterAt).slice(11) : '—'],
+        ['最近时长', latest ? WB.fmtDuration(latest.durationSec) : '—']
+      ];
+      document.getElementById('statGrid').innerHTML = stats.map(function (s) {
+        return '<div class="stat"><div class="num" style="font-size:22px">' + WB.esc(s[1]) + '</div><div class="label">' + WB.esc(s[0]) + '</div></div>';
+      }).join('');
+      document.getElementById('schemaInfo').textContent = '数据版本：' + JSON.stringify(d.schemaVersions) + ' · 备份快照 ' + d.backupCount + ' 份 · 考试记录 ' + d.exams.length + ' 场';
+      var rows = (d.sessions || []).slice(0, 60);
+      document.getElementById('sessionBody').innerHTML = rows.length ? rows.map(function (s) {
+        return '<tr><td>' + WB.esc(s.sessionId) + '</td><td>' + WB.esc(WB.fmtTime(s.enterAt)) + '</td><td>' + WB.esc(s.exitAt ? WB.fmtTime(s.exitAt) : '进行中') + '</td><td>' + WB.esc(s.exitAt ? WB.fmtDuration(s.durationSec) : '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" class="center muted">暂无会话记录</td></tr>';
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('读取总览失败：' + e.message); });
+  }
+  document.getElementById('refreshStats').addEventListener('click', loadStats);
+
+  function loadWrong() {
+    WB.api('/api/admin/wrongwords', { headers: headers() }).then(function (d) {
+      document.getElementById('wrongTotal').textContent = '共 ' + d.total + ' 个错词（错词本收录阈值：错误次数 ≥ ' + d.threshold + '），按错误次数从多到少排列。';
+      document.getElementById('wrongBody').innerHTML = d.rows.length ? d.rows.map(function (w) {
+        var types = (w.qTypes || []).map(function (t) { return WB.qTypeName(t); }).join('、') || '—';
+        var mem = w.memorizedAt ? '<span class="tag">已记忆</span>' : '<span class="muted">—</span>';
+        return '<tr><td><strong>' + WB.esc(w.word) + '</strong></td><td>' + WB.esc(w.meaning) + '</td><td>' + WB.esc(w.unit) + '</td><td><span class="tag warn">' + WB.esc(w.count) + ' 次</span></td><td>' + WB.esc(WB.fmtTime(w.lastWrongAt)) + '</td><td>' + WB.esc(types) + '</td><td>' + mem + '</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="center muted">暂无错词</td></tr>';
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('读取错词失败：' + e.message); });
+  }
+  document.getElementById('refreshWrong').addEventListener('click', loadWrong);
+
+  document.getElementById('exportWordBtn').addEventListener('click', function () {
+    var box = document.getElementById('wordExportResult');
+    box.innerHTML = '<p class="muted">正在生成 Word 文档…</p>';
+    WB.api('/api/admin/export/wrongbook-docx', { method: 'POST', headers: headers(), body: {} }).then(function (d) {
+      box.innerHTML = '<p style="font-weight:700">已导出 ' + d.count + ' 个错词：</p>' +
+        '<div class="pill" style="margin-top:6px">' + WB.esc(d.file) + '</div>' +
+        '<p class="muted" style="margin-top:10px">目录：' + WB.esc(d.dir) + '（Word / WPS 可直接打开）</p>';
+      WB.toast('Word 导出完成');
+    }).catch(function (e) { if (!unauthorized(e)) box.innerHTML = '<p class="muted">导出失败：' + WB.esc(e.message) + '</p>'; });
+  });
+
+  function loadExams() {
+    var date = document.getElementById('examDate').value;
+    WB.api('/api/admin/exams' + (date ? '?date=' + encodeURIComponent(date) : ''), { headers: headers() }).then(function (d) {
+      document.getElementById('examBody').innerHTML = d.rows.length ? d.rows.map(function (e) {
+        var sw = Number(e.switchCount) || 0;
+        return '<tr><td>' + WB.esc(e.examId) + '</td><td>' + WB.esc(WB.fmtTime(e.startedAt)) + '</td><td>' + WB.esc(WB.fmtTime(e.endedAt)) + '</td><td>' + WB.esc(WB.fmtDuration(e.durationSec)) + '</td><td>' + WB.esc(e.questionCount) + '</td><td><strong>' + WB.esc(e.score) + '</strong></td><td>' + WB.esc(e.accuracy) + '%</td><td>' + (sw > 3 ? '<span class="tag warn">' + sw + '</span>' : WB.esc(sw)) + '</td></tr>';
+      }).join('') : '<tr><td colspan="8" class="center muted">暂无考试记录</td></tr>';
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('读取考试记录失败：' + e.message); });
+  }
+  document.getElementById('refreshExams').addEventListener('click', loadExams);
+
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    WB.api('/api/admin/export', { method: 'POST', headers: headers(), body: {} }).then(function (d) {
+      document.getElementById('exportResult').innerHTML = '<p style="font-weight:700">已生成 ' + d.files.length + ' 份 CSV：</p>' +
+        d.files.map(function (f) { return '<div class="pill" style="margin:6px 6px 0 0">' + WB.esc(f) + '</div>'; }).join('') +
+        '<p class="muted" style="margin-top:10px">目录：' + WB.esc(d.dir) + '</p>';
+      WB.toast('导出完成');
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('导出失败：' + e.message); });
+  });
+
+  document.getElementById('verifyBtn').addEventListener('click', function () {
+    var box = document.getElementById('verifyResult');
+    var wantAudio = document.getElementById('verifyAudioChk').checked;
+    box.innerHTML = '<p class="muted">正在复核' + (wantAudio ? '并补下载英音音频，可能需要 1–3 分钟' : '') + '，请稍候…</p>';
+    var btn = document.getElementById('verifyBtn');
+    btn.disabled = true;
+    WB.api('/api/admin/speech/verify', {
+      method: 'POST', headers: headers(), body: { downloadAudio: wantAudio }
+    }).then(function (d) {
+      btn.disabled = false;
+      box.innerHTML = '<p style="font-weight:700">复核完成：' + d.total + ' 项，通过 ' + d.ok + ' 项，失败 ' + d.fail + ' 项' +
+        (d.audioCached ? '，补缓存英音 ' + d.audioCached + ' 个' : '') + '</p>' +
+        '<div class="pill" style="margin-top:6px">' + WB.esc(d.report) + '</div>' +
+        '<p class="muted" style="margin-top:10px">目录：' + WB.esc(d.dir) + ' · 覆盖 ' + d.words + ' 个词条（含例句）· 例句层走本地 TTS，无在线真人音频。</p>';
+      WB.toast('发音复核完成');
+    }).catch(function (e) {
+      btn.disabled = false;
+      if (!unauthorized(e)) box.innerHTML = '<p class="muted">复核失败：' + WB.esc(e.message) + '</p>';
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!window.confirm('确定要清空学习进度吗？此操作会先自动备份 data 目录。')) return;
+    if (!window.confirm('再确认一次：清空后每词记忆盒、连对记录、掌握标记与错词本都会归零。')) return;
+    WB.api('/api/admin/reset', { method: 'POST', headers: headers(), body: { scope: 'progress', confirm: true } }).then(function () {
+      WB.toast('学习进度已清空（原始日志保留）');
+      loadStats();
+    }).catch(function (e) { if (!unauthorized(e)) WB.toast('清空失败：' + e.message); });
+  });
+
+  if (sessionStorage.getItem('wb_admin_token')) panelMode();
+  else gateMode();
+})();
+</script>
+</body>
+</html>

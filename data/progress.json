@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "items": {
+    "W0001": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0002": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0003": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0004": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0005": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 0,
+      "mastered": true,
+      "nextReviewAt": "2026-12-01",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0006": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 0,
+      "mastered": true,
+      "nextReviewAt": "2026-12-01",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0007": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 0,
+      "mastered": true,
+      "nextReviewAt": "2026-12-01",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0008": {
+      "box": 5,
+      "streak": 4,
+      "wrongCount": 1,
+      "mastered": true,
+      "nextReviewAt": "2026-12-15",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0009": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0010": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 3,
+      "mastered": true,
+      "nextReviewAt": "2026-12-03",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0011": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0012": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 2,
+      "mastered": true,
+      "nextReviewAt": "2026-12-03",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0013": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 7,
+      "mastered": false,
+      "nextReviewAt": "2026-12-01",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0014": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 2,
+      "mastered": true,
+      "nextReviewAt": "2026-12-03",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0015": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0016": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0017": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 1,
+      "mastered": true,
+      "nextReviewAt": "2026-12-03",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0018": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 0,
+      "mastered": true,
+      "nextReviewAt": "2026-12-01",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0019": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0020": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0021": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 0,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-28",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0022": {
+      "box": 3,
+      "streak": 2,
+      "wrongCount": 1,
+      "mastered": true,
+      "nextReviewAt": "2026-12-03",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0023": {
+      "box": 1,
+      "streak": 0,
+      "wrongCount": 2,
+      "mastered": false,
+      "nextReviewAt": "2026-11-30",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0024": {
+      "box": 1,
+      "streak": 0,
+      "wrongCount": 2,
+      "mastered": false,
+      "nextReviewAt": "2026-11-30",
+      "lastSeenAt": "2026-11-30",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0025": {
+      "box": 1,
+      "streak": 0,
+      "wrongCount": 4,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-28"
+    },
+    "W0026": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 2,
+      "mastered": false,
+      "nextReviewAt": "2026-11-30",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-29"
+    },
+    "W0027": {
+      "box": 1,
+      "streak": 0,
+      "wrongCount": 2,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-29"
+    },
+    "W0028": {
+      "box": 1,
+      "streak": 0,
+      "wrongCount": 2,
+      "mastered": false,
+      "nextReviewAt": "2026-11-29",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-29"
+    },
+    "W0029": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 1,
+      "mastered": false,
+      "nextReviewAt": "2026-11-30",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-29"
+    },
+    "W0030": {
+      "box": 2,
+      "streak": 1,
+      "wrongCount": 1,
+      "mastered": false,
+      "nextReviewAt": "2026-11-30",
+      "lastSeenAt": "2026-11-29",
+      "firstSeenAt": "2026-11-29"
+    }
+  },
+  "today": {
+    "date": "2026-12-01",
+    "queue": [
+      {
+        "wordId": "W0008",
+        "phase": "wrong",
+        "qType": "en2zh",
+        "seed": 712477475
+      },
+      {
+        "wordId": "W0010",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 4230716741
+      },
+      {
+        "wordId": "W0012",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 2897442386
+      },
+      {
+        "wordId": "W0013",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 3791185626
+      },
+      {
+        "wordId": "W0014",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 3017733370
+      },
+      {
+        "wordId": "W0017",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 1625279484
+      },
+      {
+        "wordId": "W0022",
+        "phase": "wrong",
+        "qType": "en2zh",
+        "seed": 1898746745
+      },
+      {
+        "wordId": "W0023",
+        "phase": "wrong",
+        "qType": "zh2en",
+        "seed": 2767814705
+      },
+      {
+        "wordId": "W0024",
+        "phase": "wrong",
+        "qType": "en2zh",
+        "seed": 1382772689
+      },
+      {
+        "wordId": "W0025",
+        "phase": "wrong",
+        "qType": "en2zh",
+        "seed": 810241809
+      },
+      {
+        "wordId": "W0031",
+        "phase": "new",
+        "qType": "zh2en",
+        "seed": 2570162509
+      },
+      {
+        "wordId": "W0032",
+        "phase": "new",
+        "qType": "en2zh",
+        "seed": 1962646217
+      },
+      {
+        "wordId": "W0033",
+        "phase": "new",
+        "qType": "zh2en",
+        "seed": 3309573665
+      },
+      {
+        "wordId": "W0034",
+        "phase": "new",
+        "qType": "zh2en",
+        "seed": 3536377061
+      },
+      {
+        "wordId": "W0035",
+        "phase": "new",
+        "qType": "zh2en",
+        "seed": 1728466437
+      }
+    ],
+    "pos": 0,
+    "completed": false,
+    "newCount": 5,
+    "reviewCount": 10,
+    "wrongCount": 10,
+    "reason": "",
+    "queueVersion": 3,
+    "stage": "card",
+    "cardPos": 0,
+    "quizPos": 0,
+    "quizTotal": 0,
+    "cardSeen": [],
+    "round": null,
+    "quiz": null
+  },
+  "customSession": null,
+  "wrongbookSession": null
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "dailyNew": 5,
+  "dailyReview": 10,
+  "exam": {
+    "window": "每天 00:00-23:59",
+    "durationMin": 40,
+    "questionCount": 30,
+    "typeRatio": {
+      "en2zh": 40,
+      "zh2en": 33,
+      "cloze": 27
+    },
+    "scope": "week"
+  },
+  "admin": {
+    "passcode": "5321"
+  },
+  "plan": {
+    "startDate": "2026-11-28",
+    "weeks": 6
+  },
+  "dailyMinutes": {
+    "weekday": 15,
+    "sundayRecite": 20,
+    "sundayExam": 40
+  },
+  "learnRounds": {
+    "wordsPerRound": 20
+  },
+  "quiz": {
+    "typeCounts": {
+      "word_to_zh": 0,
+      "zh_to_word": 0,
+      "sentence_fill": 0,
+      "zh_to_en_write": 0
+    },
+    "retryGap": 2,
+    "maxRetry": 3,
+    "maxRetryTotal": 30
+  },
+  "wrongbook": {
+    "batchSize": 10,
+    "threshold": 2
+  },
+  "wordbook": {
+    "useCustom": false
+  },
+  "network": {
+    "enabled": true,
+    "timeoutMs": 5000,
+    "retries": 1
+  }
+}
