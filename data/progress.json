@@ -273,97 +273,97 @@
     }
   },
   "today": {
-    "date": "2026-12-01",
+    "date": "2026-11-30",
     "queue": [
       {
         "wordId": "W0008",
         "phase": "wrong",
         "qType": "en2zh",
-        "seed": 712477475
+        "seed": 1574930120
       },
       {
         "wordId": "W0010",
         "phase": "wrong",
-        "qType": "zh2en",
-        "seed": 4230716741
+        "qType": "en2zh",
+        "seed": 1228427126
       },
       {
         "wordId": "W0012",
         "phase": "wrong",
         "qType": "zh2en",
-        "seed": 2897442386
+        "seed": 89054449
       },
       {
         "wordId": "W0013",
         "phase": "wrong",
-        "qType": "zh2en",
-        "seed": 3791185626
+        "qType": "en2zh",
+        "seed": 3173938057
       },
       {
         "wordId": "W0014",
         "phase": "wrong",
-        "qType": "zh2en",
-        "seed": 3017733370
+        "qType": "en2zh",
+        "seed": 1463680065
       },
       {
         "wordId": "W0017",
         "phase": "wrong",
-        "qType": "zh2en",
-        "seed": 1625279484
+        "qType": "en2zh",
+        "seed": 1184370587
       },
       {
         "wordId": "W0022",
         "phase": "wrong",
-        "qType": "en2zh",
-        "seed": 1898746745
+        "qType": "zh2en",
+        "seed": 3702226442
       },
       {
         "wordId": "W0023",
         "phase": "wrong",
         "qType": "zh2en",
-        "seed": 2767814705
+        "seed": 517287218
       },
       {
         "wordId": "W0024",
         "phase": "wrong",
         "qType": "en2zh",
-        "seed": 1382772689
+        "seed": 2883703322
       },
       {
         "wordId": "W0025",
         "phase": "wrong",
-        "qType": "en2zh",
-        "seed": 810241809
+        "qType": "zh2en",
+        "seed": 713007322
       },
       {
         "wordId": "W0031",
         "phase": "new",
-        "qType": "zh2en",
-        "seed": 2570162509
+        "qType": "en2zh",
+        "seed": 3977194408
       },
       {
         "wordId": "W0032",
         "phase": "new",
-        "qType": "en2zh",
-        "seed": 1962646217
+        "qType": "zh2en",
+        "seed": 249440352
       },
       {
         "wordId": "W0033",
         "phase": "new",
-        "qType": "zh2en",
-        "seed": 3309573665
+        "qType": "en2zh",
+        "seed": 635866632
       },
       {
         "wordId": "W0034",
         "phase": "new",
-        "qType": "zh2en",
-        "seed": 3536377061
+        "qType": "en2zh",
+        "seed": 2725049752
       },
       {
         "wordId": "W0035",
         "phase": "new",
         "qType": "zh2en",
-        "seed": 1728466437
+        "seed": 729208024
       }
     ],
     "pos": 0,
@@ -373,13 +373,898 @@
     "wrongCount": 10,
     "reason": "",
     "queueVersion": 3,
-    "stage": "card",
-    "cardPos": 0,
-    "quizPos": 0,
-    "quizTotal": 0,
-    "cardSeen": [],
-    "round": null,
-    "quiz": null
+    "stage": "quiz",
+    "cardPos": 14,
+    "quizPos": 10,
+    "quizTotal": 18,
+    "cardSeen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "round": {
+      "date": "2026-11-30",
+      "size": 15,
+      "round": 1,
+      "words": [
+        {
+          "wordId": "W0008",
+          "phase": "wrong",
+          "seed": 1474519390
+        },
+        {
+          "wordId": "W0010",
+          "phase": "wrong",
+          "seed": 430079080
+        },
+        {
+          "wordId": "W0012",
+          "phase": "wrong",
+          "seed": 119104959
+        },
+        {
+          "wordId": "W0013",
+          "phase": "wrong",
+          "seed": 4217150915
+        },
+        {
+          "wordId": "W0014",
+          "phase": "wrong",
+          "seed": 1927219755
+        },
+        {
+          "wordId": "W0017",
+          "phase": "wrong",
+          "seed": 2620135497
+        },
+        {
+          "wordId": "W0022",
+          "phase": "wrong",
+          "seed": 2751960980
+        },
+        {
+          "wordId": "W0023",
+          "phase": "wrong",
+          "seed": 2222465912
+        },
+        {
+          "wordId": "W0024",
+          "phase": "wrong",
+          "seed": 731010208
+        },
+        {
+          "wordId": "W0025",
+          "phase": "wrong",
+          "seed": 2338996628
+        },
+        {
+          "wordId": "W0031",
+          "phase": "new",
+          "seed": 2393774455
+        },
+        {
+          "wordId": "W0032",
+          "phase": "new",
+          "seed": 1922569799
+        },
+        {
+          "wordId": "W0033",
+          "phase": "new",
+          "seed": 2992080075
+        },
+        {
+          "wordId": "W0034",
+          "phase": "new",
+          "seed": 2875108395
+        },
+        {
+          "wordId": "W0035",
+          "phase": "new",
+          "seed": 3917641407
+        }
+      ]
+    },
+    "quiz": {
+      "date": "2026-11-30",
+      "round": 1,
+      "signature": "0,0,0,0",
+      "questions": [
+        {
+          "wordId": "W0008",
+          "seq": 8,
+          "qType": "word_to_zh",
+          "seed": 1866806263,
+          "word": "oh",
+          "phon": "[əʊ]",
+          "meaning": "int. 哦；啊",
+          "e1": "Oh, I see.",
+          "c1": "哦，我明白了。",
+          "e2": "Oh, what a nice day!",
+          "c2": "哦，多好的一天啊！",
+          "unit": "S1",
+          "stem": "oh",
+          "hint": "",
+          "options": [
+            "v. 用字母拼；拼写",
+            "abbr. 中国人民解放军",
+            "int. 哦；啊",
+            "abbr. 联合国"
+          ],
+          "correctIndex": 2,
+          "correctText": "int. 哦；啊",
+          "input": false,
+          "explain": {
+            "word": "oh",
+            "phon": "[əʊ]",
+            "meaning": "int. 哦；啊",
+            "e1": "Oh, I see.",
+            "c1": "哦，我明白了。",
+            "e2": "Oh, what a nice day!",
+            "c2": "哦，多好的一天啊！",
+            "fullSentence": "Oh, I see.",
+            "translation": "哦，我明白了。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0008|word_to_zh|1866806263|0"
+        },
+        {
+          "wordId": "W0010",
+          "seq": 10,
+          "qType": "zh_to_word",
+          "seed": 1229173092,
+          "word": "PLA",
+          "phon": "/ˌpiː el ˈeɪ/",
+          "meaning": "abbr. 中国人民解放军",
+          "e1": "My uncle is in the PLA.",
+          "c1": "我叔叔在解放军服役。",
+          "e2": "The PLA helps people a lot.",
+          "c2": "解放军帮助了很多人。",
+          "unit": "S1",
+          "stem": "abbr. 中国人民解放军",
+          "hint": "",
+          "options": [
+            "CD",
+            "start",
+            "oh",
+            "PLA"
+          ],
+          "correctIndex": 3,
+          "correctText": "PLA",
+          "input": false,
+          "explain": {
+            "word": "PLA",
+            "phon": "/ˌpiː el ˈeɪ/",
+            "meaning": "abbr. 中国人民解放军",
+            "e1": "My uncle is in the PLA.",
+            "c1": "我叔叔在解放军服役。",
+            "e2": "The PLA helps people a lot.",
+            "c2": "解放军帮助了很多人。",
+            "fullSentence": "My uncle is in the PLA.",
+            "translation": "我叔叔在解放军服役。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0010|zh_to_word|1229173092|0"
+        },
+        {
+          "wordId": "W0012",
+          "seq": 12,
+          "qType": "sentence_fill",
+          "seed": 2348492930,
+          "word": "CD",
+          "phon": "/ˌsiː ˈdiː/",
+          "meaning": "abbr. 光盘",
+          "e1": "I have a new CD.",
+          "c1": "我有一张新光盘。",
+          "e2": "This CD is about music.",
+          "c2": "这张光盘是关于音乐的。",
+          "unit": "S1",
+          "stem": "I have a new ____.",
+          "hint": "我有一张新光盘。",
+          "options": [
+            "section",
+            "CD",
+            "greet",
+            "PLA"
+          ],
+          "correctIndex": 1,
+          "correctText": "CD",
+          "input": false,
+          "explain": {
+            "word": "CD",
+            "phon": "/ˌsiː ˈdiː/",
+            "meaning": "abbr. 光盘",
+            "e1": "I have a new CD.",
+            "c1": "我有一张新光盘。",
+            "e2": "This CD is about music.",
+            "c2": "这张光盘是关于音乐的。",
+            "fullSentence": "I have a new CD.",
+            "translation": "我有一张新光盘。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0012|sentence_fill|2348492930|0"
+        },
+        {
+          "wordId": "W0013",
+          "seq": 13,
+          "qType": "zh_to_en_write",
+          "seed": 1725522652,
+          "word": "PRC",
+          "phon": "/ˌpiː ɑː ˈsiː/",
+          "meaning": "abbr. 中华人民共和国",
+          "e1": "The PRC was founded in 1949.",
+          "c1": "中华人民共和国成立于1949年。",
+          "e2": "I love the PRC.",
+          "c2": "我爱中华人民共和国。",
+          "unit": "S1",
+          "stem": "abbr. 中华人民共和国",
+          "hint": "",
+          "options": [],
+          "correctIndex": -1,
+          "correctText": "PRC",
+          "input": true,
+          "explain": {
+            "word": "PRC",
+            "phon": "/ˌpiː ɑː ˈsiː/",
+            "meaning": "abbr. 中华人民共和国",
+            "e1": "The PRC was founded in 1949.",
+            "c1": "中华人民共和国成立于1949年。",
+            "e2": "I love the PRC.",
+            "c2": "我爱中华人民共和国。",
+            "fullSentence": "The PRC was founded in 1949.",
+            "translation": "中华人民共和国成立于1949年。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0013|zh_to_en_write|1725522652|0"
+        },
+        {
+          "wordId": "W0014",
+          "seq": 14,
+          "qType": "word_to_zh",
+          "seed": 2751080528,
+          "word": "UN",
+          "phon": "/ˌjuː ˈen/",
+          "meaning": "abbr. 联合国",
+          "e1": "My father works for the UN.",
+          "c1": "我爸爸在联合国工作。",
+          "e2": "The UN has many member countries.",
+          "c2": "联合国有很多成员国。",
+          "unit": "S1",
+          "stem": "UN",
+          "hint": "",
+          "options": [
+            "abbr. 中国人民解放军",
+            "abbr. 光盘",
+            "n. 部分；地区",
+            "abbr. 联合国"
+          ],
+          "correctIndex": 3,
+          "correctText": "abbr. 联合国",
+          "input": false,
+          "explain": {
+            "word": "UN",
+            "phon": "/ˌjuː ˈen/",
+            "meaning": "abbr. 联合国",
+            "e1": "My father works for the UN.",
+            "c1": "我爸爸在联合国工作。",
+            "e2": "The UN has many member countries.",
+            "c2": "联合国有很多成员国。",
+            "fullSentence": "My father works for the UN.",
+            "translation": "我爸爸在联合国工作。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0014|word_to_zh|2751080528|0"
+        },
+        {
+          "wordId": "W0017",
+          "seq": 17,
+          "qType": "zh_to_word",
+          "seed": 3095320299,
+          "word": "key",
+          "phon": "[kiː]",
+          "meaning": "n. 钥匙；关键",
+          "e1": "This is my key.",
+          "c1": "这是我的钥匙。",
+          "e2": "The key is on the table.",
+          "c2": "钥匙在桌子上。",
+          "unit": "S2",
+          "stem": "n. 钥匙；关键",
+          "hint": "",
+          "options": [
+            "bottle",
+            "you’re welcome",
+            "eraser",
+            "key"
+          ],
+          "correctIndex": 3,
+          "correctText": "key",
+          "input": false,
+          "explain": {
+            "word": "key",
+            "phon": "[kiː]",
+            "meaning": "n. 钥匙；关键",
+            "e1": "This is my key.",
+            "c1": "这是我的钥匙。",
+            "e2": "The key is on the table.",
+            "c2": "钥匙在桌子上。",
+            "fullSentence": "This is my key.",
+            "translation": "这是我的钥匙。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0017|zh_to_word|3095320299|0"
+        },
+        {
+          "wordId": "W0013",
+          "seq": 13,
+          "qType": "word_to_zh",
+          "seed": 2878332377,
+          "word": "PRC",
+          "phon": "/ˌpiː ɑː ˈsiː/",
+          "meaning": "abbr. 中华人民共和国",
+          "e1": "The PRC was founded in 1949.",
+          "c1": "中华人民共和国成立于1949年。",
+          "e2": "I love the PRC.",
+          "c2": "我爱中华人民共和国。",
+          "unit": "S1",
+          "stem": "PRC",
+          "hint": "",
+          "options": [
+            "n. 谈话；交谈",
+            "abbr. 虚拟现实",
+            "v. 用字母拼；拼写",
+            "abbr. 中华人民共和国"
+          ],
+          "correctIndex": 3,
+          "correctText": "abbr. 中华人民共和国",
+          "input": false,
+          "explain": {
+            "word": "PRC",
+            "phon": "/ˌpiː ɑː ˈsiː/",
+            "meaning": "abbr. 中华人民共和国",
+            "e1": "The PRC was founded in 1949.",
+            "c1": "中华人民共和国成立于1949年。",
+            "e2": "I love the PRC.",
+            "c2": "我爱中华人民共和国。",
+            "fullSentence": "The PRC was founded in 1949.",
+            "translation": "中华人民共和国成立于1949年。",
+            "exampleIndex": 1
+          },
+          "attempt": 1,
+          "retryOf": "W0013|zh_to_en_write|1725522652|0",
+          "drill": true,
+          "qid": "W0013|word_to_zh|2878332377|1"
+        },
+        {
+          "wordId": "W0022",
+          "seq": 22,
+          "qType": "sentence_fill",
+          "seed": 4157710805,
+          "word": "yard",
+          "phon": "[jɑːd]",
+          "meaning": "n. 院子；园圃",
+          "e1": "The children play in the yard.",
+          "c1": "孩子们在院子里玩。",
+          "e2": "Our yard is big.",
+          "c2": "我们的院子很大。",
+          "unit": "S3",
+          "stem": "The children play in the ____.",
+          "hint": "孩子们在院子里玩。",
+          "options": [
+            "fun",
+            "yard",
+            "goose",
+            "else"
+          ],
+          "correctIndex": 1,
+          "correctText": "yard",
+          "input": false,
+          "explain": {
+            "word": "yard",
+            "phon": "[jɑːd]",
+            "meaning": "n. 院子；园圃",
+            "e1": "The children play in the yard.",
+            "c1": "孩子们在院子里玩。",
+            "e2": "Our yard is big.",
+            "c2": "我们的院子很大。",
+            "fullSentence": "The children play in the yard.",
+            "translation": "孩子们在院子里玩。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0022|sentence_fill|4157710805|0"
+        },
+        {
+          "wordId": "W0023",
+          "seq": 23,
+          "qType": "zh_to_en_write",
+          "seed": 2877318421,
+          "word": "carrot",
+          "phon": "['kærət]",
+          "meaning": "n. 胡萝卜",
+          "e1": "Rabbits like carrots.",
+          "c1": "兔子喜欢胡萝卜。",
+          "e2": "I eat a carrot every day.",
+          "c2": "我每天吃一根胡萝卜。",
+          "unit": "S3",
+          "stem": "n. 胡萝卜",
+          "hint": "",
+          "options": [],
+          "correctIndex": -1,
+          "correctText": "carrot",
+          "input": true,
+          "explain": {
+            "word": "carrot",
+            "phon": "['kærət]",
+            "meaning": "n. 胡萝卜",
+            "e1": "Rabbits like carrots.",
+            "c1": "兔子喜欢胡萝卜。",
+            "e2": "I eat a carrot every day.",
+            "c2": "我每天吃一根胡萝卜。",
+            "fullSentence": "Rabbits like carrots.",
+            "translation": "兔子喜欢胡萝卜。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0023|zh_to_en_write|2877318421|0"
+        },
+        {
+          "wordId": "W0024",
+          "seq": 24,
+          "qType": "word_to_zh",
+          "seed": 3174498653,
+          "word": "goose",
+          "phon": "[ɡuːs]",
+          "meaning": "n. (pl. geese) 鹅",
+          "e1": "A goose is on the lake.",
+          "c1": "湖上有一只鹅。",
+          "e2": "Two geese are swimming.",
+          "c2": "两只鹅在游泳。",
+          "unit": "S3",
+          "stem": "goose",
+          "hint": "",
+          "options": [
+            "v. 数数",
+            "n. (pl. geese) 鹅",
+            "n. 胡萝卜",
+            "adj. & pron. 另一；又一(人或事物)"
+          ],
+          "correctIndex": 1,
+          "correctText": "n. (pl. geese) 鹅",
+          "input": false,
+          "explain": {
+            "word": "goose",
+            "phon": "[ɡuːs]",
+            "meaning": "n. (pl. geese) 鹅",
+            "e1": "A goose is on the lake.",
+            "c1": "湖上有一只鹅。",
+            "e2": "Two geese are swimming.",
+            "c2": "两只鹅在游泳。",
+            "fullSentence": "A goose is on the lake.",
+            "translation": "湖上有一只鹅。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0024|word_to_zh|3174498653|0"
+        },
+        {
+          "wordId": "W0025",
+          "seq": 25,
+          "qType": "zh_to_word",
+          "seed": 4220691264,
+          "word": "count",
+          "phon": "[kaʊnt]",
+          "meaning": "v. 数数",
+          "e1": "Let's count from one to ten.",
+          "c1": "我们从一数到十吧。",
+          "e2": "She can count very fast.",
+          "c2": "她数得很快。",
+          "unit": "S3",
+          "stem": "v. 数数",
+          "hint": "",
+          "options": [
+            "goose",
+            "look at",
+            "fun",
+            "count"
+          ],
+          "correctIndex": 3,
+          "correctText": "count",
+          "input": false,
+          "explain": {
+            "word": "count",
+            "phon": "[kaʊnt]",
+            "meaning": "v. 数数",
+            "e1": "Let's count from one to ten.",
+            "c1": "我们从一数到十吧。",
+            "e2": "She can count very fast.",
+            "c2": "她数得很快。",
+            "fullSentence": "Let's count from one to ten.",
+            "translation": "我们从一数到十吧。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0025|zh_to_word|4220691264|0"
+        },
+        {
+          "wordId": "W0023",
+          "seq": 23,
+          "qType": "sentence_fill",
+          "seed": 1923624895,
+          "word": "carrot",
+          "phon": "['kærət]",
+          "meaning": "n. 胡萝卜",
+          "e1": "Rabbits like carrots.",
+          "c1": "兔子喜欢胡萝卜。",
+          "e2": "I eat a carrot every day.",
+          "c2": "我每天吃一根胡萝卜。",
+          "unit": "S3",
+          "stem": "Rabbits like ____s.",
+          "hint": "兔子喜欢胡萝卜。",
+          "options": [
+            "fun",
+            "look at",
+            "carrot",
+            "else"
+          ],
+          "correctIndex": 2,
+          "correctText": "carrot",
+          "input": false,
+          "explain": {
+            "word": "carrot",
+            "phon": "['kærət]",
+            "meaning": "n. 胡萝卜",
+            "e1": "Rabbits like carrots.",
+            "c1": "兔子喜欢胡萝卜。",
+            "e2": "I eat a carrot every day.",
+            "c2": "我每天吃一根胡萝卜。",
+            "fullSentence": "Rabbits like carrots.",
+            "translation": "兔子喜欢胡萝卜。",
+            "exampleIndex": 1
+          },
+          "attempt": 1,
+          "retryOf": "W0023|zh_to_en_write|2877318421|0",
+          "drill": true,
+          "qid": "W0023|sentence_fill|1923624895|1"
+        },
+        {
+          "wordId": "W0024",
+          "seq": 24,
+          "qType": "zh_to_en_write",
+          "seed": 3939737168,
+          "word": "goose",
+          "phon": "[ɡuːs]",
+          "meaning": "n. (pl. geese) 鹅",
+          "e1": "A goose is on the lake.",
+          "c1": "湖上有一只鹅。",
+          "e2": "Two geese are swimming.",
+          "c2": "两只鹅在游泳。",
+          "unit": "S3",
+          "stem": "n. (pl. geese) 鹅",
+          "hint": "",
+          "options": [],
+          "correctIndex": -1,
+          "correctText": "goose",
+          "input": true,
+          "explain": {
+            "word": "goose",
+            "phon": "[ɡuːs]",
+            "meaning": "n. (pl. geese) 鹅",
+            "e1": "A goose is on the lake.",
+            "c1": "湖上有一只鹅。",
+            "e2": "Two geese are swimming.",
+            "c2": "两只鹅在游泳。",
+            "fullSentence": "A goose is on the lake.",
+            "translation": "湖上有一只鹅。",
+            "exampleIndex": 1
+          },
+          "attempt": 1,
+          "retryOf": "W0024|word_to_zh|3174498653|0",
+          "drill": true,
+          "qid": "W0024|zh_to_en_write|3939737168|1"
+        },
+        {
+          "wordId": "W0031",
+          "seq": 31,
+          "qType": "sentence_fill",
+          "seed": 690007017,
+          "word": "each",
+          "phon": "[iːtʃ]",
+          "meaning": "adj. & pron. 每个；各自",
+          "e1": "Each student has a book.",
+          "c1": "每个学生都有一本书。",
+          "e2": "Each room is clean.",
+          "c2": "每个房间都很干净。",
+          "unit": "1",
+          "stem": "____ student has a book.",
+          "hint": "每个学生都有一本书。",
+          "options": [
+            "each",
+            "parrot",
+            "hobby",
+            "London"
+          ],
+          "correctIndex": 0,
+          "correctText": "each",
+          "input": false,
+          "explain": {
+            "word": "each",
+            "phon": "[iːtʃ]",
+            "meaning": "adj. & pron. 每个；各自",
+            "e1": "Each student has a book.",
+            "c1": "每个学生都有一本书。",
+            "e2": "Each room is clean.",
+            "c2": "每个房间都很干净。",
+            "fullSentence": "Each student has a book.",
+            "translation": "每个学生都有一本书。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0031|sentence_fill|690007017|0"
+        },
+        {
+          "wordId": "W0032",
+          "seq": 32,
+          "qType": "zh_to_en_write",
+          "seed": 4286561727,
+          "word": "other",
+          "phon": "['ʌðə(r)]",
+          "meaning": "pron. 另外的人(或物) adj. 另外的；其他的",
+          "e1": "The other boy is my brother.",
+          "c1": "另一个男孩是我弟弟。",
+          "e2": "Do you have any other ideas?",
+          "c2": "你还有别的想法吗？",
+          "unit": "1",
+          "stem": "pron. 另外的人(或物) adj. 另外的；其他的",
+          "hint": "",
+          "options": [],
+          "correctIndex": -1,
+          "correctText": "other",
+          "input": true,
+          "explain": {
+            "word": "other",
+            "phon": "['ʌðə(r)]",
+            "meaning": "pron. 另外的人(或物) adj. 另外的；其他的",
+            "e1": "The other boy is my brother.",
+            "c1": "另一个男孩是我弟弟。",
+            "e2": "Do you have any other ideas?",
+            "c2": "你还有别的想法吗？",
+            "fullSentence": "The other boy is my brother.",
+            "translation": "另一个男孩是我弟弟。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0032|zh_to_en_write|4286561727|0"
+        },
+        {
+          "wordId": "W0033",
+          "seq": 33,
+          "qType": "word_to_zh",
+          "seed": 1400471757,
+          "word": "each other",
+          "phon": "/ˌiːtʃ ˈʌðə(r)/",
+          "meaning": "互相；彼此",
+          "e1": "We help each other.",
+          "c1": "我们互相帮助。",
+          "e2": "They like each other.",
+          "c2": "他们互相喜欢。",
+          "unit": "1",
+          "stem": "each other",
+          "hint": "",
+          "options": [
+            "互相；彼此",
+            "n. 吉他",
+            "名字",
+            "很；非常"
+          ],
+          "correctIndex": 0,
+          "correctText": "互相；彼此",
+          "input": false,
+          "explain": {
+            "word": "each other",
+            "phon": "/ˌiːtʃ ˈʌðə(r)/",
+            "meaning": "互相；彼此",
+            "e1": "We help each other.",
+            "c1": "我们互相帮助。",
+            "e2": "They like each other.",
+            "c2": "他们互相喜欢。",
+            "fullSentence": "We help each other.",
+            "translation": "我们互相帮助。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0033|word_to_zh|1400471757|0"
+        },
+        {
+          "wordId": "W0034",
+          "seq": 34,
+          "qType": "zh_to_word",
+          "seed": 1605143202,
+          "word": "full",
+          "phon": "[fʊl]",
+          "meaning": "adj. 完整的；满的",
+          "e1": "The bus is full.",
+          "c1": "公共汽车满了。",
+          "e2": "I am full now.",
+          "c2": "我现在吃饱了。",
+          "unit": "1",
+          "stem": "adj. 完整的；满的",
+          "hint": "",
+          "options": [
+            "full",
+            "class teacher",
+            "get to know",
+            "grade"
+          ],
+          "correctIndex": 0,
+          "correctText": "full",
+          "input": false,
+          "explain": {
+            "word": "full",
+            "phon": "[fʊl]",
+            "meaning": "adj. 完整的；满的",
+            "e1": "The bus is full.",
+            "c1": "公共汽车满了。",
+            "e2": "I am full now.",
+            "c2": "我现在吃饱了。",
+            "fullSentence": "The bus is full.",
+            "translation": "公共汽车满了。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0034|zh_to_word|1605143202|0"
+        },
+        {
+          "wordId": "W0035",
+          "seq": 35,
+          "qType": "sentence_fill",
+          "seed": 3741488389,
+          "word": "full name",
+          "phon": "/fʊl neɪm/",
+          "meaning": "全名",
+          "e1": "My full name is Li Hua.",
+          "c1": "我的全名是李华。",
+          "e2": "Please write your full name.",
+          "c2": "请写下你的全名。",
+          "unit": "1",
+          "stem": "My ____ is Li Hua.",
+          "hint": "我的全名是李华。",
+          "options": [
+            "each other",
+            "guitar",
+            "full name",
+            "London"
+          ],
+          "correctIndex": 2,
+          "correctText": "full name",
+          "input": false,
+          "explain": {
+            "word": "full name",
+            "phon": "/fʊl neɪm/",
+            "meaning": "全名",
+            "e1": "My full name is Li Hua.",
+            "c1": "我的全名是李华。",
+            "e2": "Please write your full name.",
+            "c2": "请写下你的全名。",
+            "fullSentence": "My full name is Li Hua.",
+            "translation": "我的全名是李华。",
+            "exampleIndex": 1
+          },
+          "attempt": 0,
+          "retryOf": null,
+          "drill": false,
+          "qid": "W0035|sentence_fill|3741488389|0"
+        }
+      ],
+      "answers": {
+        "0": {
+          "chosenIndex": 2,
+          "chosen": "int. 哦；啊",
+          "correct": true,
+          "at": "2026-11-30T09:34:44.895Z"
+        },
+        "1": {
+          "chosenIndex": 3,
+          "chosen": "PLA",
+          "correct": true,
+          "at": "2026-11-30T09:34:49.007Z"
+        },
+        "2": {
+          "chosenIndex": 1,
+          "chosen": "CD",
+          "correct": true,
+          "at": "2026-11-30T09:34:53.633Z"
+        },
+        "3": {
+          "chosenIndex": -1,
+          "chosen": "",
+          "correct": false,
+          "at": "2026-11-30T09:34:58.667Z"
+        },
+        "4": {
+          "chosenIndex": 3,
+          "chosen": "abbr. 联合国",
+          "correct": true,
+          "at": "2026-11-30T09:35:09.120Z"
+        },
+        "5": {
+          "chosenIndex": 3,
+          "chosen": "key",
+          "correct": true,
+          "at": "2026-11-30T09:35:14.230Z"
+        },
+        "6": {
+          "chosenIndex": 3,
+          "chosen": "abbr. 中华人民共和国",
+          "correct": true,
+          "at": "2026-11-30T09:36:41.591Z"
+        },
+        "7": {
+          "chosenIndex": 1,
+          "chosen": "yard",
+          "correct": true,
+          "at": "2026-11-30T09:36:46.148Z"
+        },
+        "8": {
+          "chosenIndex": -1,
+          "chosen": "rabbit",
+          "correct": false,
+          "at": "2026-11-30T09:36:54.448Z"
+        },
+        "9": {
+          "chosenIndex": 3,
+          "chosen": "adj. & pron. 另一；又一(人或事物)",
+          "correct": false,
+          "at": "2026-11-30T09:36:59.832Z"
+        }
+      },
+      "drillAdded": 0,
+      "retryAdded": 3
+    }
   },
   "customSession": null,
   "wrongbookSession": null

@@ -3085,4 +3085,3 @@
 {"type":"heartbeat","sessionId":"Smx3feq3l19blox","at":"2026-11-30T15:34:46.997Z"}
 {"type":"heartbeat","sessionId":"Smx3feq3l19blox","at":"2026-11-30T15:35:17.567Z"}
 {"type":"heartbeat","sessionId":"Smx3feq3l19blox","at":"2026-11-30T15:35:47.565Z"}
-{"type":"close","sessionId":"Smx3feq3l19blox","exitAt":"2026-11-30T15:40:47.565Z","durationSec":541,"reason":"timeout"}
